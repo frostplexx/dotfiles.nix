@@ -615,11 +615,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795898923,
-        "narHash": "sha256-HGOuT59uujIIpgZIkzgv6f7MhO/S764GVHDCf5Clo9c=",
+        "lastModified": 1795942121,
+        "narHash": "sha256-0azf8+BKUHjHDKMsID29zU8bqABv4qLXazeio97um9E=",
         "owner": "frostplexx",
         "repo": "nixkit",
-        "rev": "b7fa88664b7af7146cd188e059adf97c387aa86e",
+        "rev": "b688818d7b5ab336668dca2d88e5fb334a902b4f",
         "type": "github"
       },
       "original": {
