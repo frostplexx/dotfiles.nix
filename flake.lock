@@ -401,11 +401,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1795974436,
-        "narHash": "sha256-8VrJ4j/TR9VZIpbZJtwM3o2e7nWrgn55CQhBMmm51bU=",
+        "lastModified": 1796016471,
+        "narHash": "sha256-p6rKzbcl+juIKLE+gOVx38dUVgnIImK2vpH6/6iO/xc=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "686ef0accfee67b249e7fa8e86018ea6e8c6627f",
+        "rev": "11cab6572b43d430b93be2e991070a435c53f37f",
         "type": "github"
       },
       "original": {
@@ -417,11 +417,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1795974506,
-        "narHash": "sha256-xwpvhPPIeiULioY+dO6pveeAYfSxrgH3kU569tXLpxM=",
+        "lastModified": 1796019440,
+        "narHash": "sha256-V1MlREzJtH4ZEQxhsWuigLnKXrUrZ3OSL9bwBSLmMfg=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "79d5fb55d53c585e5dc767110510ae06014b64e2",
+        "rev": "bb7e359a4da83e75f4016961b3da78938a71169d",
         "type": "github"
       },
       "original": {
@@ -594,11 +594,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795964878,
-        "narHash": "sha256-sCsENcOPO00iNk6aqdjQ/I+8uSpfW4Zgz0GzXPyQ1zw=",
+        "lastModified": 1795982266,
+        "narHash": "sha256-sk9MIB3cgpVih+Pj6K2ipWOLRliZpcFeZ2nq/p8mYNM=",
         "owner": "kaylorben",
         "repo": "nixcord",
-        "rev": "b555ac69f174512fae7cbc9492656befe5089e74",
+        "rev": "e1d94ed4466138631f6b8b9615d57184b32d110f",
         "type": "github"
       },
       "original": {
@@ -615,11 +615,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795963714,
-        "narHash": "sha256-+3m1yITk7jqN4WWYGLPjOlAD9dFP0XPr/b6a2bKCeIo=",
+        "lastModified": 1795978172,
+        "narHash": "sha256-kIGs430yqq+PgL3aq1xMKgy7NcX8VbuNOxOu3vVybsM=",
         "owner": "frostplexx",
         "repo": "nixkit",
-        "rev": "21410590d50af6ac9b6bcbfd2a3e49f92202f7e4",
+        "rev": "f62d18e3b97f21ffc1f6e8dcd14798df04536f51",
         "type": "github"
       },
       "original": {
@@ -762,11 +762,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795926646,
-        "narHash": "sha256-dWGDjjYTf48022O6ABGHb724GG7S3qDf/BiYEHSw5lU=",
+        "lastModified": 1795959198,
+        "narHash": "sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ebe7efa7572dcf8cac6afe2bba35317d69a76aa6",
+        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
         "type": "github"
       },
       "original": {
@@ -855,11 +855,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1795955145,
-        "narHash": "sha256-Vw8h7HCe+LL/fJV4S6rJEL4/JCpJurOTuCwIqCEq1AA=",
+        "lastModified": 1795976713,
+        "narHash": "sha256-+1EMYJFuh4LSnrsJYD8WKtizuIs+Aslwob0J7BqOsOk=",
         "owner": "frostplexx",
         "repo": "nvim.nix",
-        "rev": "5c3bca81260725faf5dbba81713cfb458f12a4ab",
+        "rev": "db87b2131ad5c36801df341bbd3e5e7f45d737e9",
         "type": "github"
       },
       "original": {
@@ -1251,11 +1251,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795972585,
-        "narHash": "sha256-zlGkMxs/JrGUSSz2C49MMR7Gy/rG660WXy0HjQHReI0=",
+        "lastModified": 1795993714,
+        "narHash": "sha256-blocBL0IuN5DIBa1uxTcLtTAPJWpwfuK3qtWf/U61Yk=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "56fc9041ce7f95aa887c263adcdffd3742507376",
+        "rev": "675ae06297043cd7c1accc2c319910b2181c1a3d",
         "type": "github"
       },
       "original": {
@@ -1461,11 +1461,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795908903,
-        "narHash": "sha256-NBAj12UPxwCzkGSbiAuIxVtQHJHPrgtuXhfHZwIU1HM=",
+        "lastModified": 1795991466,
+        "narHash": "sha256-FUOzBXkIazfCeEVoaq8HwlJu7R3ZF3KSH/97sRR5WXw=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "ed08e41d9a627fa6cf1152533ce68bc396a9b984",
+        "rev": "54a98d626fb68287179643074839db22c169bae7",
         "type": "github"
       },
       "original": {
