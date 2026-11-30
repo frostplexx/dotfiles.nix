@@ -215,6 +215,11 @@ _: {
       description = "Remote power off";
       hashedPasswordFile = config.sops.secrets."power-password".path;
       shell = pkgs.fish;
+      # Home Assistant sends the magic packet and shuts the machine down again.
+      # The key carries a forced command, so it can do nothing but power off.
+      openssh.authorizedKeys.keys = [
+        ''command="systemctl poweroff",restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjO6Vb/Nz199Hu2A8uFyWYeobQJTqbLFkCeqqQisQyC homeassistant@dev.kuipr.de''
+      ];
     };
 
     services.openssh = {
