@@ -69,6 +69,10 @@ _: {
       # }
     ];
 
+    # Windows whose title matches this regex stay floating and are never moved
+    # to a workspace. 'Little Zen' is Zen Browser's popup window.
+    floatingTitlePattern = "Little Zen|Settings|Preferences";
+
     moveRule = app: {
       "if".app-id = app.id;
       run = "move-node-to-workspace ${app.space}";
@@ -195,6 +199,12 @@ _: {
         on-window-detected =
           [
             {
+              "if" = "test %{window-title} ~= '${floatingTitlePattern}'";
+              run = "layout floating";
+              check-further-callbacks = false;
+            }
+            {
+              "if" = "true";
               check-further-callbacks = true;
               run = "layout floating";
             }
