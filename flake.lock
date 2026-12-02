@@ -362,11 +362,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796206379,
-        "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+        "lastModified": 1796219410,
+        "narHash": "sha256-LN8Kfj4pE3GEi+7C2T863/t/F+x/0eT5kwIbkTTwcHo=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+        "rev": "f50c9da029f0f2329fafc4425ee50d6c91d3165a",
         "type": "github"
       },
       "original": {
@@ -401,11 +401,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796212992,
-        "narHash": "sha256-+vEzRarIMghSA+MGVFlOXxexRwcamSk2IqRrgj6RFxc=",
+        "lastModified": 1796216967,
+        "narHash": "sha256-5YIdTlNQa9HKI+8oPo7l6AC+QacMS56SPILitOzry90=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "5022346a31dad86b03617ee580f6ec9ead5a4cc1",
+        "rev": "64ebee7a961653579d6b5c0016d4520270a2120a",
         "type": "github"
       },
       "original": {
@@ -417,11 +417,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796213754,
-        "narHash": "sha256-C4UL1+Ov4l9pCWWzXJ6Ym5xGfUsOaTeu7id0n82gQ2w=",
+        "lastModified": 1796220812,
+        "narHash": "sha256-Ly9j0MpFdJLUO5txiXtT+CvYr5uLir1KcwhxFcG42ZM=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "6a531fc307a0d445373d970a9b57d20fead4e3ee",
+        "rev": "436cd1d747c4d7031f01a14929db26fab6602687",
         "type": "github"
       },
       "original": {
@@ -855,11 +855,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796199894,
-        "narHash": "sha256-IrmMpdzwYf6a31/cdKXeDtsxOvy1+NpwHmzU3VDf/LE=",
+        "lastModified": 1796221509,
+        "narHash": "sha256-JU6ECJCCw1Cqkp3W42DbTDbMYHCHvkewuDfZpA8YJnc=",
         "owner": "frostplexx",
         "repo": "nvim.nix",
-        "rev": "5959eaa3f10adb27cdd3be42d6d736fb8b98d075",
+        "rev": "027e4b04f43d337770a3446badbbda6621728585",
         "type": "github"
       },
       "original": {
@@ -1251,11 +1251,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796212461,
-        "narHash": "sha256-hJu4PGLlnkmax7EpnkVhGCiOYh22i7B/oqXqWn6xwVU=",
+        "lastModified": 1796221491,
+        "narHash": "sha256-EjBornm0hPsDzGCNl1pjjbJ8P5gWufQAx9e8DjewKJQ=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "39c78393ae4af2fa42280ca6fa905ad1df2c7a35",
+        "rev": "f561afa2c2958bdc7f74b52261859cda79176999",
         "type": "github"
       },
       "original": {
