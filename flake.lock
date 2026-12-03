@@ -401,11 +401,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796316528,
-        "narHash": "sha256-O2vI8Zv2WxctKJ9MymoTSUVJlPx9jUIf73HMQCBSeGU=",
+        "lastModified": 1796320595,
+        "narHash": "sha256-GDu1OMToof0zKA0ms6TfxRUXcpoHmuOVZVAUT85lZ9o=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "dac16bded53e73c4debdd23220e85b1c4376b604",
+        "rev": "1c020de636c3eddb18ccb144f6e7ce57e06f5d5d",
         "type": "github"
       },
       "original": {
@@ -417,11 +417,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796316194,
-        "narHash": "sha256-6R54bmB+THwrveX64WI0HLNn8GpMQAGnAEqVRPPl7q0=",
+        "lastModified": 1796321010,
+        "narHash": "sha256-jUW7ukUwQtip+iYouUTM1zEzzXePqI7ewHaXOiAgAEE=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "94b7a4f9209f0ffb19a2b10bce0085ce8fe6f876",
+        "rev": "1800535149098ca47120f3d05f9cbc84c0c2154e",
         "type": "github"
       },
       "original": {
@@ -594,11 +594,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796225740,
-        "narHash": "sha256-SAA5WEWdVdTFFNEjCNBgDYsEd9K1Tub4QfVPJ9ymKO0=",
+        "lastModified": 1796321210,
+        "narHash": "sha256-XCvT6+mAtRs5WPHQXpFWDcJ3+H2xjgAimJKyWdsh5/0=",
         "owner": "kaylorben",
         "repo": "nixcord",
-        "rev": "a85fabc0eaeae46aa36e10ef8966fed75a966244",
+        "rev": "b3bc5ed32ee28e5b0904c383a844b14adb459522",
         "type": "github"
       },
       "original": {
