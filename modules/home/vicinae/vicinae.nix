@@ -65,6 +65,13 @@ _: {
         # ./scripts/vicinae-extensions.sh add <raycast|vicinae> <name>
         extensions = mkAll mkRaycastExtension "raycast" ++ mkAll mkNativeExtension "vicinae";
         settings = {
+          notes = {
+            "preferences" = {
+              # TODO: Make this not hardcoded
+              "defaultDirectory" = "/Users/daniel/Documents/Memex/0 Inbox";
+              "directories" = [];
+            };
+          };
           close_on_focus_loss = false;
           pop_to_root_on_close = true;
           tray = {
