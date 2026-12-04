@@ -142,11 +142,11 @@
 
               # Un-Enshittify macOS
               # Sources:
-                # - https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access/
+                # - https://www.reddit.com/r/MacOSBeta/comments/1yalagn/macos_273_beta_3_the_ax_transparency_indicator/
                 # - https://www.reddit.com/r/MacOSBeta/comments/1vzvb9q/heres_how_to_disable_siris_new_floating_button/
-              sudo mkdir -p /Library/Preferences/FeatureFlags/Domain # needs special feautre flags folder
               # Disable the indicator in the Menu Bar whenever an app is using another:
-              sudo defaults write /Library/Preferences/FeatureFlags/Domain/TCC AX_TRANSPARENCY_INDICATOR -dict Enabled -bool false
+              sudo -u ${user} defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
+              sudo -u ${user} defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
               # Disable floating writing tools UI
               sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS -dict Enabled -bool false
 
