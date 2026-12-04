@@ -40,6 +40,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
     nix-homebrew = {
       url = "github:zhaofengli-wip/nix-homebrew";
       # Track latest Homebrew so the tap (bumped via flake.lock) never runs

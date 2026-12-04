@@ -20,6 +20,7 @@ in {
           inputs.home-manager.nixosModules.home-manager
           inputs.nixkit.nixosModules.default
           inputs.determinate.nixosModules.default
+          inputs.chaotic.nixosModules.default
           inputs.sops-nix.nixosModules.sops
           inputs.disko.nixosModules.disko
           # Nixpkgs configuration

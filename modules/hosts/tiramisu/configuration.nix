@@ -50,7 +50,8 @@ _: {
       ];
       # linux-zen already carries the desktop/gaming tuning (HZ=1000, full
       # preempt, ZEN_INTERACTIVE, NTSYNC/FUTEX_PI for Proton)
-      kernelPackages = pkgs.linuxPackages_zen;
+      # kernelPackages = pkgs.linuxPackages_zen;
+      kernelPackages = pkgs.linuxPackages_cachyos-lto;
       kernel.sysctl = {
         # A few Steam/Proton titles need a map count above the default cap
         "vm.max_map_count" = 2147483642;
@@ -163,6 +164,7 @@ _: {
         enable = true;
       };
       nvidia = {
+        package = pkgs.linuxPackages_cachyos-lto.nvidiaPackages.beta;
         modesetting.enable = true;
         nvidiaSettings = true;
         open = true;
