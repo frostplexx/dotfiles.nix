@@ -168,9 +168,13 @@ _: {
         enable = true;
       };
       nvidia = {
-        package = pkgs.nvidia_cachyos;
+        # 620.73.04: 615.78.08 is measurably worse for the NVIDIA driver
+        # crash under Wine + vkd3d-proton (see the run table in notes). This
+        # keeps the nixpkgs branch, so nvidiaSettings stays off: its gtk3
+        # pulls cups, which this nixpkgs revision marks broken.
+        package = config.boot.kernelPackages.nvidiaPackages.stable;
         modesetting.enable = true;
-        nvidiaSettings = true;
+        nvidiaSettings = false;
         open = true;
       };
     };
