@@ -120,6 +120,10 @@ _: {
     };
 
     services = {
+      mullvad-vpn = {
+        enable = true;
+        gui.enable = true;
+      };
       flatpak.enable = true;
       xrdp = {
         enable = true;
