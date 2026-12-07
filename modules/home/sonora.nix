@@ -20,8 +20,8 @@ _: {
           blur = true;
           os_fullscreen = false;
         };
-        normalisation = false;
-        discord_presence = false;
+        normalisation = true;
+        discord_presence = true;
         lyrics_providers = [
           "Local"
           "Subsonic"
