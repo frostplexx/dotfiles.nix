@@ -188,14 +188,13 @@ _: {
         if pkgs.stdenv.hostPlatform.isDarwin
         then ./scripts
         # tiramisu is gaming-only: skip functions that need Mac-only or dev
-        # tools (tmutil, ffmpeg, ollama, sshfs, Tailscale app, UpSnap).
+        # tools (tmutil, ollama, sshfs, Tailscale app, UpSnap).
         else
           lib.fileset.toSource {
             root = ./scripts;
             fileset = lib.fileset.difference ./scripts (
               lib.fileset.unions [
                 ./scripts/tm_exclude_node_modules.fish
-                ./scripts/compress_mov_to_mp4.fish
                 ./scripts/compress_to_webp.fish
                 ./scripts/connect_ollama.fish
               ]
