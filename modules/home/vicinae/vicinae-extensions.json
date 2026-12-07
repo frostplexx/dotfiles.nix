@@ -3,25 +3,25 @@
     "url": "https://github.com/raycast/extensions.git",
     "extensions": {
       "audio-device": {
-        "rev": "a99f8207b2f503ee17ce8eecb4541d3980c6b767",
-        "hash": "sha256-pOWTcVhLuh6X+BpYJXA6R61IAi+oV145EPKMHANcvdY=",
+        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
+        "hash": "sha256-zV+Uv5noseBrmonMVFRPrCdOj3BdUGJJmuiA39lDyrI=",
         "darwinOnly": true
       },
       "deepcast": {
-        "rev": "a99f8207b2f503ee17ce8eecb4541d3980c6b767",
+        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
         "hash": "sha256-WHlhYPgTPr5TCHyBp4EKO3yUCHH3QbDZHpQyEsEecWs="
       },
       "homeassistant": {
-        "rev": "a99f8207b2f503ee17ce8eecb4541d3980c6b767",
+        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
         "hash": "sha256-KoBJbk4ir/QPYuEkni0UrYRc8O8oJ88ecaHvFktDQVk="
       },
       "obsidian": {
-        "rev": "a99f8207b2f503ee17ce8eecb4541d3980c6b767",
-        "hash": "sha256-3aAWo8wpG/FT9LU/9ad/iQ1VKhbGmn6rl54tE2gUGlg=",
+        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
+        "hash": "sha256-rjc9WQLAzce4XPIbe2AO86l7TMhJrQqJNILFR5dQwJA=",
         "darwinOnly": true
       },
       "port-manager": {
-        "rev": "a99f8207b2f503ee17ce8eecb4541d3980c6b767",
+        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
         "hash": "sha256-4FmZtoeJprNYcbeP24YqO+IqDp6/xsT9iYMM3Rg7W6k="
       },
       "toothpick": {
