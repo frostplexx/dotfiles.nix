@@ -353,7 +353,7 @@
         "displayplacer"
       ];
       casks = [
-        "pangolin"
+        "netbird-app"
         "tidal"
         "zed"
         "cleanshot"
