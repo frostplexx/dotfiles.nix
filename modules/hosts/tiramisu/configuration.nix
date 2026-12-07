@@ -201,7 +201,7 @@ _: {
       # greeter after logout.
       greetd.settings.initial_session = {
         command = "${config.programs.niri.package}/bin/niri-session";
-        user = user;
+        inherit user;
       };
     };
 
@@ -328,9 +328,29 @@ _: {
       pathsToLink = ["/share/fish"];
       shells = [pkgs.fish];
 
+      # XWayland apps (Steam) read the cursor theme from the environment. The
+      # niri cursor settings only cover Wayland clients.
+      sessionVariables = {
+        XCURSOR_THEME = "breeze_cursors";
+        XCURSOR_SIZE = "24";
+      };
+
       systemPackages = with pkgs; [
         papirus-icon-theme
       ];
+    };
+
+    # The LG ULTRAWIDE is 81 PPI, so hinting and subpixel rendering matter.
+    fonts.fontconfig = {
+      antialias = true;
+      hinting = {
+        enable = true;
+        style = "full";
+      };
+      subpixel = {
+        rgba = "rgb";
+        lcdfilter = "default";
+      };
     };
 
     fonts.packages = with pkgs; [
