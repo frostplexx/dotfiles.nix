@@ -121,6 +121,9 @@ _: {
 
     programs.dconf.enable = true;
 
+    # /dev/i2c-*, so ddcutil can set monitor brightness from niri's keys.
+    hardware.i2c.enable = true;
+
     services = {
       power-profiles-daemon.enable = true;
 
@@ -188,9 +191,17 @@ _: {
       displayManager.noctalia-greeter = {
         enable = true;
         settings = {
+          appearance.scheme = "Catppuccin";
           keyboard.layout = "us";
           cursor.size = 24;
         };
+      };
+
+      # Autologin: greetd starts niri directly at boot, then falls back to the
+      # greeter after logout.
+      greetd.settings.initial_session = {
+        command = "${config.programs.niri.package}/bin/niri-session";
+        user = user;
       };
     };
 

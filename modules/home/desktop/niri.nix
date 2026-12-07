@@ -57,7 +57,7 @@ _: {
     lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       home.packages = with pkgs; [
         kdePackages.breeze
-        brightnessctl
+        ddcutil
         nautilus
         playerctl
       ];
@@ -199,6 +199,10 @@ _: {
                   open-floating = true;
                 };
               }
+              # Both start in the background: 1Password stays in the tray,
+              # Vesktop opens minimized.
+              {spawn-at-startup._args = ["1password" "--silent"];}
+              {spawn-at-startup._args = ["vesktop" "--start-minimized"];}
             ];
 
           # Resolve noctalia from PATH so the extraPackages wrapper, with
@@ -300,11 +304,11 @@ _: {
               };
               "XF86MonBrightnessUp" = {
                 _props.allow-when-locked = true;
-                spawn = ["brightnessctl" "--class=backlight" "set" "+10%"];
+                spawn = ["ddcutil" "setvcp" "10" "+" "10"];
               };
               "XF86MonBrightnessDown" = {
                 _props.allow-when-locked = true;
-                spawn = ["brightnessctl" "--class=backlight" "set" "10%-"];
+                spawn = ["ddcutil" "setvcp" "10" "-" "10"];
               };
 
               # Screenshots.
