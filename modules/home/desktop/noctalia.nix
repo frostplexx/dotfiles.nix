@@ -56,6 +56,13 @@ _: {
 
         audio.colorize_icons = true;
 
+        # The LG ULTRAWIDE has no kernel backlight device, so brightness goes
+        # through DDC/CI on /dev/i2c-3 (DP-1).
+        brightness = {
+          enable_ddcutil = true;
+          monitor."DP-1".backend = "ddcutil";
+        };
+
         bar.default = {
           background_opacity = 0.8;
           capsule = false;
