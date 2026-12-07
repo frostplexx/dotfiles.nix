@@ -41,6 +41,7 @@ in {
               };
               sharedModules =
                 [
+                  inputs.noctalia.homeModules.default
                   inputs.nixcord.homeModules.nixcord
                   inputs.nixkit.homeModules.default
                   inputs.sonora.homeManagerModules.default

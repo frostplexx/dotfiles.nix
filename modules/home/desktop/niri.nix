@@ -39,7 +39,7 @@ _: {
 
     workspaceBinds = lib.concatStringsSep "\n" (lib.imap0 (i: name: ''
         Mod+${toString (i + 1)} { focus-workspace "${name}"; }
-        Mod+Shift+${toString (i + 1)} { move-column-to-workspace "${name}"; focus-workspace "${name}"; }
+        Mod+Shift+${toString (i + 1)} { move-column-to-workspace "${name}" focus=true; }
       '')
       workspaceNames);
 
@@ -56,7 +56,6 @@ _: {
         brightnessctl
         nautilus
         playerctl
-        swaybg
         xwayland-satellite
       ];
 
@@ -68,6 +67,7 @@ _: {
           foreground = "cdd6f4";
           cursor-color = "f5e0dc";
           selection-background = "585b70";
+          font-size = 12;
           selection-foreground = "cdd6f4";
           palette = [
             "0=#45475a"
@@ -119,6 +119,11 @@ _: {
             }
         }
 
+        // 144 Hz on the ultrawide, same mode as the old Hyprland config.
+        output "DP-2" {
+            mode "2560x1080@144.001"
+        }
+
         layout {
             gaps 6
             center-focused-column "never"
@@ -149,20 +154,19 @@ _: {
 
         ${lib.concatStringsSep "\n" (map (name: ''workspace "${name}"'') workspaceNames)}
 
-        spawn-at-startup "${pkgs.swaybg}/bin/swaybg" "-c" "#1e1e2e"
-        spawn-at-startup "${pkgs.quickshell}/bin/quickshell"
+        spawn-at-startup "${pkgs.noctalia}/bin/noctalia"
 
         screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
         ${workspaceRules}
 
-        # Settings and pop-up dialogs stay floating, as in the AeroSpace config.
+        // Settings and pop-up dialogs stay floating, as in the AeroSpace config.
         window-rule {
             match title=r#"(?i)(settings|preferences|little zen)"#
             open-floating true
         }
 
-        # The launcher is an overlay, not a tiled window.
+        // The launcher is an overlay, not a tiled window.
         window-rule {
             match app-id=r#"^vicinae$"#
             open-floating true
@@ -173,12 +177,13 @@ _: {
         }
 
         binds {
-            # Terminal, launcher, hotkey help.
+            // Terminal, launcher, hotkey help.
             Mod+Return { spawn "ghostty"; }
             Mod+D { spawn-sh "vicinae vicinae://toggle"; }
+            Mod+Space { spawn-sh "vicinae vicinae://toggle"; }
             Mod+Shift+Slash { show-hotkey-overlay; }
 
-            # Focus movement (i3-style hjkl, as in AeroSpace).
+            // Focus movement (i3-style hjkl, as in AeroSpace).
             Mod+H { focus-column-left; }
             Mod+J { focus-window-down; }
             Mod+K { focus-window-up; }
@@ -188,20 +193,19 @@ _: {
             Mod+Up { focus-window-up; }
             Mod+Right { focus-column-right; }
 
-            # Move the focused column or window.
+            // Move the focused column or window.
             Mod+Shift+H { move-column-left; }
             Mod+Shift+J { move-window-down; }
             Mod+Shift+K { move-window-up; }
             Mod+Shift+L { move-column-right; }
 
-            # Monitors.
+            // Monitors.
             Mod+Comma { focus-monitor-left; }
             Mod+Period { focus-monitor-right; }
             Mod+Shift+Comma { move-column-to-monitor-left; }
             Mod+Shift+Period { move-column-to-monitor-right; }
 
-            # Layout control.
-            Mod+Space { fullscreen-window; }
+            // Layout control.
             Mod+F { toggle-window-floating; }
             Mod+B { switch-preset-column-width; }
             Mod+V { maximize-column; }
@@ -211,7 +215,7 @@ _: {
             Mod+Minus { set-column-width "-10%"; }
             Mod+Equal { set-column-width "+10%"; }
 
-            # Workspaces: Mod+1..8 focus, Mod+Shift+1..8 move and follow.
+            // Workspaces: Mod+1..8 focus, Mod+Shift+1..8 move and follow.
             ${workspaceBinds}
             Mod+Tab { focus-workspace-previous; }
             Mod+U { focus-workspace-down; }
@@ -219,13 +223,13 @@ _: {
             Mod+Page_Down { focus-workspace-down; }
             Mod+Page_Up { focus-workspace-up; }
 
-            # Windows.
+            // Windows.
             Mod+Q { close-window; }
             Mod+W { close-window; }
             Alt+F4 { close-window; }
             Mod+O { toggle-overview; }
 
-            # Media and brightness keys.
+            // Media and brightness keys.
             XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
             XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
             XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
@@ -237,12 +241,12 @@ _: {
             XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
             XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
-            # Screenshots.
+            // Screenshots.
             Print { screenshot; }
             Ctrl+Print { screenshot-screen; }
             Alt+Print { screenshot-window; }
 
-            # Leave the session.
+            // Leave the session.
             Mod+Shift+E { quit; }
             Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
             Mod+Shift+P { power-off-monitors; }

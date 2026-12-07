@@ -120,6 +120,7 @@ _: {
     };
 
     services = {
+      power-profiles-daemon.enable = true;
       mullvad-vpn = {
         enable = true;
         gui.enable = true;
@@ -142,19 +143,13 @@ _: {
       upower.enable = true;
       gvfs.enable = true;
 
-      # Replaces SDDM. niri logs the desktop user in at boot and tuigreet
-      # handles the session after a logout.
-      greetd = {
+      # Replaces SDDM. Noctalia Greeter runs on greetd and offers niri as the
+      # session. The module enables greetd, AccountsService, and Polkit.
+      displayManager.noctalia-greeter = {
         enable = true;
-        useTextGreeter = true;
         settings = {
-          initial_session = {
-            command = "${config.programs.niri.package}/bin/niri-session";
-            inherit user;
-          };
-          default_session = {
-            command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${config.programs.niri.package}/bin/niri-session";
-          };
+          keyboard.layout = "us";
+          cursor.size = 24;
         };
       };
     };

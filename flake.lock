@@ -812,6 +812,26 @@
         "type": "github"
       }
     },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796582216,
+        "narHash": "sha256-bnb2z6BLFjnlg7gnnVTHKgpLlskL84uEVk//5+IFAVk=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "6025fe656ae5252df03e668aa072f4f1b9a13b5c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
     "numen": {
       "inputs": {
         "nixpkgs": [
@@ -1130,6 +1150,7 @@
         "nixcord": "nixcord",
         "nixkit": "nixkit",
         "nixpkgs": "nixpkgs_4",
+        "noctalia": "noctalia",
         "nvim": "nvim",
         "obsidian-skills": "obsidian-skills",
         "sonora": "sonora",
