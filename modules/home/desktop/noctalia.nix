@@ -1,10 +1,59 @@
 _: {
-  flake.homeManagerModules.noctalia = {pkgs, ...}: {
+  flake.homeManagerModules.noctalia = {
+    pkgs,
+    inputs,
+    ...
+  }: let
+    # Storm at sea with a foreground wave and a distant ship.
+    wallpaperSrc = pkgs.fetchurl {
+      url = "https://media.githubusercontent.com/media/frostplexx/dotfiles-assets.nix/refs/heads/main/wallpapers/wallpaper.jpg";
+      hash = "sha256-bkT9b7BCrtyk9yXcGuqZilxlMy3ipSG34kWYaHrhCSc=";
+    };
+
+    # The picker needs a folder, not a single file.
+    wallpaperDir = pkgs.runCommandLocal "noctalia-wallpapers" {} ''
+      mkdir -p $out
+      ln -s ${wallpaperSrc} $out/wallpaper.jpg
+    '';
+
+    # GitHub profile picture, used as the shell avatar.
+    avatar = pkgs.fetchurl {
+      url = "https://github.com/frostplexx.png?size=460";
+      hash = "sha256-lZkB/iOQb6Gkoc1dXQHKINrL8FkL+QrL5VZ5EGKZSXY=";
+    };
+  in {
     programs.noctalia = {
-      extraPackages = [pkgs.gpu-screen-recorder pkgs.slurp];
+      extraPackages = [
+        pkgs.gpu-screen-recorder
+        pkgs.slurp
+      ];
       enable = true;
       systemd.enable = true;
       settings = {
+        plugins = {
+          enabled = [
+            "noctalia/screen_recorder"
+          ];
+          # An explicit source list replaces the defaults, so both plugin
+          # repositories are pinned here.
+          source = [
+            {
+              name = "official";
+              kind = "path";
+              location = "${inputs.noctalia-plugins}";
+              enabled = true;
+            }
+            {
+              name = "community";
+              kind = "path";
+              location = "${inputs.noctalia-community-plugins}";
+              enabled = true;
+            }
+          ];
+        };
+
+        plugin_settings."noctalia/screen_recorder".hide_inactive = true;
+
         audio.colorize_icons = true;
 
         bar.default = {
@@ -16,6 +65,7 @@ _: {
           center = ["workspaces"];
           concave_edge_corners = false;
           end = [
+            "recorder"
             "tray"
             "notifications"
             "control-center"
@@ -49,6 +99,7 @@ _: {
         lockscreen.blurred_desktop = true;
 
         shell = {
+          avatar_path = "${avatar}";
           animation.speed = 2;
           button_borders = false;
           card_borders = false;
@@ -80,12 +131,20 @@ _: {
           ];
         };
 
+        wallpaper = {
+          enabled = true;
+          fill_mode = "crop";
+          directory = "${wallpaperDir}";
+          default.path = "${wallpaperDir}/wallpaper.jpg";
+        };
+
         widget = {
           workspaces = {
             style = "focus_hint";
             label_source = "name";
             max_label_chars = 2;
           };
+          recorder.type = "noctalia/screen_recorder:recorder";
         };
       };
     };

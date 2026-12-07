@@ -832,6 +832,38 @@
         "type": "github"
       }
     },
+    "noctalia-community-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796651769,
+        "narHash": "sha256-6D5cKLJrwd8oAPSRdk3IULjGvxu/mQCwmSxmKH3fNB8=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "679907dd265772148fbbfce54fe46a1052b8b185",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
+    "noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796351611,
+        "narHash": "sha256-W8zVMxjtiAtZa7gPaQN6G02Fa13WGvVIZAEV3OTlXCE=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "b5d3e2d73b66e70e13474284592aa88bbc2a51d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "type": "github"
+      }
+    },
     "numen": {
       "inputs": {
         "nixpkgs": [
@@ -1151,6 +1183,8 @@
         "nixkit": "nixkit",
         "nixpkgs": "nixpkgs_4",
         "noctalia": "noctalia",
+        "noctalia-community-plugins": "noctalia-community-plugins",
+        "noctalia-plugins": "noctalia-plugins",
         "nvim": "nvim",
         "obsidian-skills": "obsidian-skills",
         "sonora": "sonora",

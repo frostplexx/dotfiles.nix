@@ -119,8 +119,48 @@ _: {
       };
     };
 
+    programs.dconf.enable = true;
+
     services = {
       power-profiles-daemon.enable = true;
+
+      # Caps Lock becomes the hyper key (Ctrl+Alt+Super), as on macOS where
+      # Karabiner turns it into ctrl-alt-cmd. Tapping it does nothing.
+      keyd = {
+        enable = true;
+        keyboards.default = {
+          ids = ["*"];
+          settings = {
+            main = {
+              capslock = "layer(hyper)";
+            };
+            hyper = {
+              h = "C-A-M-h";
+              j = "C-A-M-j";
+              k = "C-A-M-k";
+              l = "C-A-M-l";
+              comma = "C-A-M-comma";
+              period = "C-A-M-period";
+              space = "C-A-M-space";
+              b = "C-A-M-b";
+              v = "C-A-M-v";
+              e = "C-A-M-e";
+              f = "C-A-M-f";
+              g = "C-A-M-g";
+              minus = "C-A-M-minus";
+              equal = "C-A-M-equal";
+              "1" = "C-A-M-1";
+              "2" = "C-A-M-2";
+              "3" = "C-A-M-3";
+              "4" = "C-A-M-4";
+              "5" = "C-A-M-5";
+              "6" = "C-A-M-6";
+              "7" = "C-A-M-7";
+              "8" = "C-A-M-8";
+            };
+          };
+        };
+      };
       mullvad-vpn = {
         enable = true;
         gui.enable = true;
@@ -314,6 +354,7 @@ _: {
         packages = with pkgs; [
           # Games
           beammp-launcher
+          ffmpeg # compress_mov_to_mp4
           lutris-unwrapped
           prismlauncher
           unrar # game archives
