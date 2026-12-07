@@ -125,28 +125,41 @@ _: {
         gui.enable = true;
       };
       flatpak.enable = true;
-      xrdp = {
-        enable = true;
-        defaultWindowManager = "startplasma";
-        openFirewall = true;
-      };
       glances = {
         # Default port is 61208
         enable = true;
         openFirewall = true;
       };
       xserver.videoDrivers = ["nvidia"];
-      desktopManager.plasma6.enable = true;
-      # The AeroThemePlasma shell requires SDDM for its login theme
-      displayManager = {
-        sddm.enable = true;
-        # Boot straight into the desktop (gaming PC, also reached via Sunshine)
-        autoLogin = {
-          enable = true;
-          inherit user;
+
+      # Audio for the desktop and Quickshell's volume indicator.
+      pipewire = {
+        enable = true;
+        alsa.enable = true;
+        alsa.support32Bit = true;
+        pulse.enable = true;
+      };
+      upower.enable = true;
+      gvfs.enable = true;
+
+      # Replaces SDDM. niri logs the desktop user in at boot and tuigreet
+      # handles the session after a logout.
+      greetd = {
+        enable = true;
+        useTextGreeter = true;
+        settings = {
+          initial_session = {
+            command = "${config.programs.niri.package}/bin/niri-session";
+            inherit user;
+          };
+          default_session = {
+            command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${config.programs.niri.package}/bin/niri-session";
+          };
         };
       };
     };
+
+    security.rtkit.enable = true;
 
     boot.plymouth.enable = true;
 
@@ -177,6 +190,7 @@ _: {
 
     programs = {
       fish.enable = true;
+      niri.enable = true;
       steam = {
         enable = true;
         extest.enable = true;
@@ -186,7 +200,7 @@ _: {
       _1password-gui = {
         enable = true;
         # Certain features, including CLI integration and system authentication support,
-        # require enabling PolKit integration on some desktop environments (e.g. Plasma).
+        # require enabling PolKit integration on some desktop environments (e.g. niri).
         polkitPolicyOwners = [user];
       };
     };
@@ -268,18 +282,13 @@ _: {
       pathsToLink = ["/share/fish"];
       shells = [pkgs.fish];
 
-      plasma6.excludePackages = with pkgs.kdePackages; [
-        plasma-browser-integration
-        elisa
-        qrca
-        kontact
-        kmail
-        merkuro
-        ktnef
+      systemPackages = with pkgs; [
+        papirus-icon-theme
       ];
     };
 
     fonts.packages = with pkgs; [
+      inter
       maple-mono.NF
       (stdenvNoCC.mkDerivation {
         pname = "lucida-console";
