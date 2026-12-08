@@ -165,7 +165,7 @@ _: {
         };
       };
       mullvad-vpn = {
-        enable = true;
+        enable = false;
         gui.enable = true;
       };
       flatpak.enable = true;
