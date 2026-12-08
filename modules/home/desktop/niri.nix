@@ -9,7 +9,7 @@ _: {
     workspaceNames = [
       "webui"
       "shell"
-      "notes"
+      "games"
       "comms"
       "music"
       "tasks"
@@ -30,6 +30,10 @@ _: {
       {
         match = "^(vesktop|dev\\.vencord\\.vesktop)$";
         workspace = "comms";
+      }
+      {
+        match = "^(steam|Steam)$";
+        workspace = "games";
       }
       {
         match = "^(sonora|dev\\.nolight\\.sonora)$";
