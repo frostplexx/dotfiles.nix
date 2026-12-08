@@ -203,6 +203,7 @@ _: {
               # Vesktop opens minimized.
               {spawn-at-startup._args = ["1password" "--silent"];}
               {spawn-at-startup._args = ["vesktop" "--start-minimized"];}
+              {spawn-at-startup._args = ["steam" "-silent"];}
             ];
 
           # Resolve noctalia from PATH so the extraPackages wrapper, with
