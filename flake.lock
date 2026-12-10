@@ -909,11 +909,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796739991,
-        "narHash": "sha256-SGEqc7K/8CreYtabZuCt4MdgzGowKYI60zWzjistCqQ=",
+        "lastModified": 1796802901,
+        "narHash": "sha256-H+lBeP4POIfsJYFExizQC282bAZqxUTjap4M8efXAWs=",
         "owner": "frostplexx",
         "repo": "nvim.nix",
-        "rev": "90c9a665de6ba3575ee8d6d6d9431bad4e327810",
+        "rev": "9105c0f62cce6fbf0f15b1f2441736f2874bc204",
         "type": "github"
       },
       "original": {
@@ -1053,11 +1053,11 @@
     "plugins-mini": {
       "flake": false,
       "locked": {
-        "lastModified": 1796583336,
-        "narHash": "sha256-Kl96cp3rZDsrra2xPQ4Q64ZymS6Pa/I26o6GOPd6CEU=",
+        "lastModified": 1796743541,
+        "narHash": "sha256-aYupORqCypmpXxOZd/tiL0qZ6zN4S7sAB18QciTwlm0=",
         "owner": "echasnovski",
         "repo": "mini.nvim",
-        "rev": "98b42cdb64ca6ab36ec4f5a623f983a9fd579a96",
+        "rev": "040748f045a874174257a79a5cb3ac3e4d74e3bf",
         "type": "github"
       },
       "original": {

@@ -2,11 +2,6 @@
   "raycast": {
     "url": "https://github.com/raycast/extensions.git",
     "extensions": {
-      "audio-device": {
-        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
-        "hash": "sha256-zV+Uv5noseBrmonMVFRPrCdOj3BdUGJJmuiA39lDyrI=",
-        "darwinOnly": true
-      },
       "deepcast": {
         "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
         "hash": "sha256-WHlhYPgTPr5TCHyBp4EKO3yUCHH3QbDZHpQyEsEecWs="
