@@ -226,6 +226,11 @@ _: {
               "Mod+Space".spawn-sh = ["vicinae vicinae://toggle"];
               "Mod+Shift+Slash".show-hotkey-overlay = {};
 
+              # Bare Meta opens the control center. This fires on the Mod press
+              # itself, so it also runs before every other Mod chord.
+              "Super_L".spawn-sh = ["noctalia msg panel-toggle control-center home"];
+              "Super_R".spawn-sh = ["noctalia msg panel-toggle control-center home"];
+
               # Focus movement (i3-style hjkl, as in AeroSpace).
               "Ctrl+Alt+Mod+H".focus-column-left = {};
               "Ctrl+Alt+Mod+J".focus-window-down = {};
@@ -325,6 +330,9 @@ _: {
               # Recording. The recorder bar widget does the same, without keys.
               "Mod+Shift+R".spawn-sh = ["noctalia msg plugin noctalia/screen_recorder:service all toggle"];
               "Mod+Ctrl+R".spawn-sh = ["noctalia msg plugin noctalia/screen_recorder:service all replay-toggle"];
+
+              # Noctalia panels. Hyper+N opens the notification center.
+              "Ctrl+Alt+Mod+N".spawn-sh = ["noctalia msg panel-toggle control-center notifications"];
 
               # Leave the session.
               "Mod+Shift+E".quit = {};

@@ -56,6 +56,8 @@ _: {
 
         audio.colorize_icons = true;
 
+        battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0".warning_threshold = 25;
+
         # The LG ULTRAWIDE has no kernel backlight device, so brightness goes
         # through DDC/CI on /dev/i2c-3 (DP-1).
         brightness = {
@@ -64,32 +66,68 @@ _: {
         };
 
         bar.default = {
-          background_opacity = 0.8;
-          capsule = false;
+          background_opacity = 1.0;
+          capsule = true;
           capsule_border_width = 0;
+          # Two capsule groups. g1 holds the system widgets, g2 the
+          # control-center button and the clock.
+          capsule_group = [
+            {
+              accordion = true;
+              accordion_direction = "end";
+              border_width = 0;
+              enabled = true;
+              fill = "surface_container";
+              id = "g1";
+              members = [
+                "cpu"
+                "ram"
+                "temp"
+              ];
+              opacity = 1.0;
+              padding = 7;
+            }
+            {
+              accordion = false;
+              accordion_direction = "end";
+              border_width = 0;
+              enabled = true;
+              fill = "surface_container";
+              id = "g2";
+              members = [
+                "control-center"
+                "clock"
+              ];
+              opacity = 1.0;
+              padding = 3;
+              widget_spacing = 3;
+            }
+          ];
           capsule_padding = 7;
           capsule_thickness = 0.7;
-          center = ["workspaces"];
-          concave_edge_corners = false;
+          center = ["audio_visualizer"];
+          compositor_blur = false;
+          concave_edge_corners = true;
           end = [
             "recorder"
+            "group:g1"
             "tray"
-            "notifications"
-            "control-center"
-            "clock"
           ];
           font_family = "Maple Mono NF";
-          margin_edge = 4;
-          margin_ends = "30%";
-          radius = 80;
+          margin_edge = 0;
+          margin_ends = "0%";
+          padding = 7;
+          position = "left";
+          radius = 0;
+          radius_bottom_right = 10;
+          radius_top_right = 10;
           shadow = false;
           start = [
-            "cpu"
-            "ram"
-            "temp"
+            "group:g2"
+            "workspaces"
           ];
-          thickness = 30;
-          widget_spacing = 15;
+          thickness = 35;
+          widget_spacing = 10;
         };
 
         control_center = {
@@ -99,19 +137,27 @@ _: {
           ];
           show_avatar_border = false;
           show_session_button = false;
+          calendar.show_events_card = false;
+          media.show_visualizer = false;
         };
 
         location.auto_locate = true;
 
-        lockscreen.blurred_desktop = true;
+        lockscreen = {
+          blurred_desktop = true;
+          transition = ["pixel"];
+        };
+
+        notification.position = "top_center";
 
         shell = {
           avatar_path = "${avatar}";
-          animation.speed = 2;
+          animation.speed = 2.0;
           button_borders = false;
           card_borders = false;
           corner_radius_scale = 1.5;
           font_family = "Maple Mono NF";
+          greeter_sync.auto_sync = true;
           input_borders = false;
           panel = {
             border_width = 0;
@@ -146,10 +192,32 @@ _: {
         };
 
         widget = {
+          audio_visualizer = {
+            capsule = false;
+            width = 100;
+            actions.left = "panel-toggle control-center media";
+          };
+          clock.actions.left = "panel-toggle control-center notifications";
+          "control-center" = {
+            custom_label = "󱄅";
+            scale = 1.5;
+            show_glyph = false;
+          };
+          cpu = {
+            font_family = "Maple Mono NF";
+            font_scale = 0.95;
+          };
+          ram = {
+            font_family = "Maple Mono NF";
+            font_scale = 0.97;
+            label_show_units = false;
+          };
+          temp.label_show_units = false;
           workspaces = {
             style = "focus_hint";
             label_source = "name";
             max_label_chars = 2;
+            show_labels = false;
           };
           recorder.type = "noctalia/screen_recorder:recorder";
         };
