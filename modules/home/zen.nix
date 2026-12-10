@@ -157,12 +157,11 @@ _: {
           "ublock-abuse"
           "ublock-unbreak"
           "ublock-quick-fixes"
-          # "easylist"
+          "easylist"
           "easyprivacy"
           "urlhaus-1"
           "plowe-0"
           "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt"
-          "https://big.oisd.nl"
         ];
 
         # Firefox Suggest
