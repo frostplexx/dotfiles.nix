@@ -143,7 +143,7 @@ _: {
               k = "C-A-M-k";
               l = "C-A-M-l";
               comma = "C-A-M-comma";
-              period = "C-A-M-period";
+              dot = "C-A-M-dot";
               space = "C-A-M-space";
               b = "C-A-M-b";
               v = "C-A-M-v";
@@ -160,6 +160,7 @@ _: {
               "6" = "C-A-M-6";
               "7" = "C-A-M-7";
               "8" = "C-A-M-8";
+              n = "C-A-M-n";
             };
           };
         };

@@ -50,6 +50,12 @@
       flake = false;
     };
 
+    # Noctalia's Wayland file manager.
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     nix-homebrew = {

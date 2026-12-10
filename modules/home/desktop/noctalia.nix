@@ -162,6 +162,9 @@ _: {
           panel = {
             border_width = 0;
             launcher_position = "auto";
+            # Polkit prompts float at screen center instead of hanging off the bar.
+            polkit_placement = "floating";
+            polkit_position = "center";
             transparency_mode = "glass";
           };
           polkit_agent = true;
@@ -181,6 +184,7 @@ _: {
             "gtk4"
             "ghostty"
             "niri"
+            "luciole"
           ];
         };
 

@@ -62,9 +62,12 @@ _: {
       home.packages = with pkgs; [
         kdePackages.breeze
         ddcutil
-        nautilus
         playerctl
       ];
+
+      # Luciole is the file manager: Mod+E opens it, and it handles
+      # inode/directory.
+      xdg.mimeApps.defaultApplications."inode/directory" = ["dev.noctalia.luciole.desktop"];
 
       # Papirus for GTK, Qt, and Noctalia (it reads the GTK icon theme).
       gtk = {
@@ -222,14 +225,9 @@ _: {
             {
               # Terminal, launcher, hotkey help. These use plain Mod.
               "Mod+Return".spawn = ["ghostty"];
-              "Mod+E".spawn = ["nautilus"];
+              "Mod+E".spawn = ["luciole"];
               "Mod+Space".spawn-sh = ["vicinae vicinae://toggle"];
               "Mod+Shift+Slash".show-hotkey-overlay = {};
-
-              # Bare Meta opens the control center. This fires on the Mod press
-              # itself, so it also runs before every other Mod chord.
-              "Super_L".spawn-sh = ["noctalia msg panel-toggle control-center home"];
-              "Super_R".spawn-sh = ["noctalia msg panel-toggle control-center home"];
 
               # Focus movement (i3-style hjkl, as in AeroSpace).
               "Ctrl+Alt+Mod+H".focus-column-left = {};
@@ -331,7 +329,8 @@ _: {
               "Mod+Shift+R".spawn-sh = ["noctalia msg plugin noctalia/screen_recorder:service all toggle"];
               "Mod+Ctrl+R".spawn-sh = ["noctalia msg plugin noctalia/screen_recorder:service all replay-toggle"];
 
-              # Noctalia panels. Hyper+N opens the notification center.
+              # Noctalia panels. Hyper+N opens the notification center; keyd
+              # maps that to Ctrl+Alt+Mod+N.
               "Ctrl+Alt+Mod+N".spawn-sh = ["noctalia msg panel-toggle control-center notifications"];
 
               # Leave the session.
