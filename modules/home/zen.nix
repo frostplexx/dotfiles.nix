@@ -147,6 +147,24 @@ _: {
           EmailTracking = true;
         };
 
+        # uBlock Origin filter lists, forced through managed storage.
+        # toOverwrite replaces the local list selection on every start.
+        "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite.filterLists = [
+          "user-filters"
+          "ublock-filters"
+          "ublock-badware"
+          "ublock-privacy"
+          "ublock-abuse"
+          "ublock-unbreak"
+          "ublock-quick-fixes"
+          # "easylist"
+          "easyprivacy"
+          "urlhaus-1"
+          "plowe-0"
+          "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt"
+          "https://big.oisd.nl"
+        ];
+
         # Firefox Suggest
         FirefoxSuggest = {
           WebSuggestions = true;
