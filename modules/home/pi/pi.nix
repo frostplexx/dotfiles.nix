@@ -63,7 +63,8 @@ _: {
         compaction = {
           enabled = true;
         };
-        defaultTools = ["+codemode"];
+        # defaultTools = ["+codemode"];
+        defaultTools = ["codemode" "bash"];
         hideThinkingBlock = true;
         quietStartup = true;
         enableInstallTelemetry = false;
@@ -85,7 +86,15 @@ _: {
         };
         theme = "catppuccin";
       };
-      appendSystem = builtins.readFile ./pi_settings/Context.md;
+      appendSystem = ''
+        **always** follow these programming principles:
+
+        - Keep it simple stupid
+        - Premature optimization is the root of all evil
+        - Don't repeat yourself
+        - You aren't gonna need it
+        - There is more than one way to do it
+      '';
     };
   };
 }

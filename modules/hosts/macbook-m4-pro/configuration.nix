@@ -24,17 +24,7 @@
   in {
     system.stateVersion = defaults.system.darwinVersion;
 
-    determinateNix.customSettings =
-      defaults.nixSettings
-      // {
-        extra-trusted-users = [
-          "root"
-          user
-        ];
-        # Build x86_64-linux closures on sorbet; this Mac is arm64.
-        #FIXME: Not idea if this still works
-        builders = "ssh-ng://root@192.168.0.85 x86_64-linux - 4 2";
-      };
+    determinateNix.customSettings = defaults.nixSettings;
 
     programs = {
       opsops.enable = true;
