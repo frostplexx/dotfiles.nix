@@ -1,9 +1,40 @@
 _: {
-  flake.homeManagerModules.gram = {pkgs, ...}: {
+  flake.homeManagerModules.gram = {
+    pkgs,
+    inputs,
+    ...
+  }: let
+    zed-extensions = pkgs.appendOverlays [inputs.nix-zed-extensions.overlays.default];
+
+    extensions = {
+      inherit (zed-extensions.zed-extensions) latex latex-snippets;
+    };
+  in {
+    home = {
+      # texlab is what the LaTeX extension wires up; Gram finds it on the PATH a
+      # login shell reports.
+      packages = [pkgs.texlab];
+
+      # Gram started from Finder/Dock never sees the wrapper env that
+      # programs.gram.extensionPackages sets, so link the extensions into the
+      # directory it scans for user-installed ones instead. Gram caches that list
+      # in index.json, so drop it whenever the link farm changes.
+      file."Library/Application Support/Gram/extensions/installed" = {
+        source = pkgs.linkFarm "gram-extensions" (
+          pkgs.lib.mapAttrsToList (id: ext: {
+            name = id;
+            path = "${ext}/share/zed/extensions/${id}";
+          })
+          extensions
+        );
+        onChange = ''
+          rm -f "''${HOME}/Library/Application Support/Gram/extensions/index.json"
+        '';
+      };
+    };
+
     programs.gram = {
       enable = true;
-      extensionPackages = []; # TODO
-      extraPackages = []; # TODO
       keymaps = [
         {
           context = "Workspace";

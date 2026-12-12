@@ -98,10 +98,9 @@
       url = "github:frostplexx/nvim.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Gram extensions built from source (needed for the wasm32-wasip2 cross
-    # toolchain; do NOT follow our nixpkgs).
-    nix-gram-extensions = {
-      url = "git+https://codeberg.org/niklaskorz/nix-gram-extensions.git";
+    # Prebuilt Zed/Gram extensions (share/zed/extensions layout).
+    nix-zed-extensions = {
+      url = "github:SwornSystems/nix-zed-extensions";
     };
 
     sonora = {

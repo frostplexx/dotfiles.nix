@@ -591,24 +591,6 @@
         "type": "github"
       }
     },
-    "nix-gram-extensions": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_4"
-      },
-      "locked": {
-        "lastModified": 1794083706,
-        "narHash": "sha256-7+KyIJWHwyqmPu9foOAnAE/XOsKKlzh6/6JLtesfsro=",
-        "ref": "refs/heads/main",
-        "rev": "fffc345f4afb1f5cec05b45fc414eb1c09c18310",
-        "revCount": 75,
-        "type": "git",
-        "url": "https://codeberg.org/niklaskorz/nix-gram-extensions.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/niklaskorz/nix-gram-extensions.git"
-      }
-    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
@@ -624,6 +606,25 @@
       "original": {
         "owner": "zhaofengli-wip",
         "repo": "nix-homebrew",
+        "type": "github"
+      }
+    },
+    "nix-zed-extensions": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4",
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796470377,
+        "narHash": "sha256-h6K6OW9odRtTEHyb1P4GGKsoHp0yY+8XFaLd3C4Hb90=",
+        "owner": "SwornSystems",
+        "repo": "nix-zed-extensions",
+        "rev": "32545a259f5428f7c4a73d65482a4082f72f9944",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SwornSystems",
+        "repo": "nix-zed-extensions",
         "type": "github"
       }
     },
@@ -820,16 +821,16 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1783503551,
-        "narHash": "sha256-bKMNrMZd/B56gE31iFABBHTbkzAptLy7G8G235yOv8Q=",
-        "owner": "niklaskorz",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "6da901a408ae91ee140bc8e94081d758f0a73126",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
-        "owner": "niklaskorz",
-        "ref": "wasip2-rustc",
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -1233,8 +1234,8 @@
         "lazykeys": "lazykeys",
         "luciole": "luciole",
         "nix-darwin": "nix-darwin",
-        "nix-gram-extensions": "nix-gram-extensions",
         "nix-homebrew": "nix-homebrew",
+        "nix-zed-extensions": "nix-zed-extensions",
         "nixcord": "nixcord",
         "nixkit": "nixkit",
         "nixpkgs": "nixpkgs_5",
@@ -1252,6 +1253,27 @@
       }
     },
     "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nix-zed-extensions",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796256626,
+        "narHash": "sha256-/L4uvDrichl8boKZs0QaqdlSAeOezITK6Mhj8bAicAE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "65e6dc6424233dc80372f78d01e284978058c139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "sonora",
@@ -1278,7 +1300,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1797040959,
