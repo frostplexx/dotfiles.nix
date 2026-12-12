@@ -345,7 +345,6 @@
       casks = [
         "netbird-app"
         "tidal"
-        "zed"
         "cleanshot"
         "utm"
         "mac-mouse-fix"
