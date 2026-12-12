@@ -591,6 +591,24 @@
         "type": "github"
       }
     },
+    "nix-gram-extensions": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1794083706,
+        "narHash": "sha256-7+KyIJWHwyqmPu9foOAnAE/XOsKKlzh6/6JLtesfsro=",
+        "ref": "refs/heads/main",
+        "rev": "fffc345f4afb1f5cec05b45fc414eb1c09c18310",
+        "revCount": 75,
+        "type": "git",
+        "url": "https://codeberg.org/niklaskorz/nix-gram-extensions.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/niklaskorz/nix-gram-extensions.git"
+      }
+    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
@@ -802,6 +820,22 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1783503551,
+        "narHash": "sha256-bKMNrMZd/B56gE31iFABBHTbkzAptLy7G8G235yOv8Q=",
+        "owner": "niklaskorz",
+        "repo": "nixpkgs",
+        "rev": "6da901a408ae91ee140bc8e94081d758f0a73126",
+        "type": "github"
+      },
+      "original": {
+        "owner": "niklaskorz",
+        "ref": "wasip2-rustc",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1796878850,
         "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
         "owner": "nixos",
@@ -816,7 +850,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1791487292,
         "narHash": "sha256-tqM7xDEsaeK1p6VvRygeZ9LkQRpUUkbRT02BHv6hnTM=",
@@ -1199,10 +1233,11 @@
         "lazykeys": "lazykeys",
         "luciole": "luciole",
         "nix-darwin": "nix-darwin",
+        "nix-gram-extensions": "nix-gram-extensions",
         "nix-homebrew": "nix-homebrew",
         "nixcord": "nixcord",
         "nixkit": "nixkit",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_5",
         "noctalia": "noctalia",
         "noctalia-community-plugins": "noctalia-community-plugins",
         "noctalia-plugins": "noctalia-plugins",
@@ -1318,7 +1353,7 @@
     },
     "tidaluna": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1795930279,

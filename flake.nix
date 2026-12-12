@@ -98,6 +98,11 @@
       url = "github:frostplexx/nvim.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Gram extensions built from source (needed for the wasm32-wasip2 cross
+    # toolchain; do NOT follow our nixpkgs).
+    nix-gram-extensions = {
+      url = "git+https://codeberg.org/niklaskorz/nix-gram-extensions.git";
+    };
 
     sonora = {
       url = "github:sonorahq/sonora";
