@@ -23,6 +23,7 @@ in {
           inputs.chaotic.nixosModules.default
           inputs.sops-nix.nixosModules.sops
           inputs.disko.nixosModules.disko
+          inputs.umbriel.nixosModules.default
           # Nixpkgs configuration
           {
             nixpkgs.config = nixpkgsConfig;
@@ -42,6 +43,7 @@ in {
               sharedModules =
                 [
                   inputs.noctalia.homeModules.default
+                  inputs.umbriel.homeModules.default
                   inputs.nixcord.homeModules.nixcord
                   inputs.nixkit.homeModules.default
                   inputs.sonora.homeManagerModules.default

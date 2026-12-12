@@ -55,7 +55,7 @@ in {
                 ]
                 ++ collectModules (
                   lib.filterAttrs
-                  (n: _: !(builtins.elem n ["sunshine" "noctalia" "niri" "luciole"]))
+                  (n: _: !(builtins.elem n ["sunshine" "noctalia" "umbriel" "luciole"]))
                   self.homeManagerModules
                 );
               extraSpecialArgs = {

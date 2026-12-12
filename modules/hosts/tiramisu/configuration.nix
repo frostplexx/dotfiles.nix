@@ -121,7 +121,7 @@ _: {
 
     programs.dconf.enable = true;
 
-    # /dev/i2c-*, so ddcutil can set monitor brightness from niri's keys.
+    # /dev/i2c-*, so ddcutil can set monitor brightness from Umbriel's keys.
     hardware.i2c.enable = true;
 
     services = {
@@ -187,8 +187,8 @@ _: {
       upower.enable = true;
       gvfs.enable = true;
 
-      # Replaces SDDM. Noctalia Greeter runs on greetd and offers niri as the
-      # session. The module enables greetd, AccountsService, and Polkit.
+      # Replaces SDDM. Noctalia Greeter runs on greetd and offers Umbriel as
+      # the session. The module enables greetd, AccountsService, and Polkit.
       displayManager.noctalia-greeter = {
         enable = true;
         settings = {
@@ -198,10 +198,10 @@ _: {
         };
       };
 
-      # Autologin: greetd starts niri directly at boot, then falls back to the
-      # greeter after logout.
+      # Autologin: greetd starts Umbriel directly at boot, then falls back to
+      # the greeter after logout.
       greetd.settings.initial_session = {
-        command = "${config.programs.niri.package}/bin/niri-session";
+        command = "${config.programs.umbriel.package}/bin/start-umbriel";
         inherit user;
       };
     };
@@ -237,7 +237,7 @@ _: {
 
     programs = {
       fish.enable = true;
-      niri.enable = true;
+      umbriel.enable = true;
       steam = {
         enable = true;
         extest.enable = true;
@@ -247,7 +247,7 @@ _: {
       _1password-gui = {
         enable = true;
         # Certain features, including CLI integration and system authentication support,
-        # require enabling PolKit integration on some desktop environments (e.g. niri).
+        # require enabling PolKit integration on some desktop environments (e.g. Umbriel).
         polkitPolicyOwners = [user];
       };
     };
@@ -330,7 +330,7 @@ _: {
       shells = [pkgs.fish];
 
       # XWayland apps (Steam) read the cursor theme from the environment. The
-      # niri cursor settings only cover Wayland clients.
+      # Umbriel's cursor setting only covers Wayland clients.
       sessionVariables = {
         XCURSOR_THEME = "breeze_cursors";
         XCURSOR_SIZE = "24";

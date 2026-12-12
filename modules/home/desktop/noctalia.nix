@@ -171,6 +171,14 @@ _: {
           polkit_colorize_icons = true;
           popup_borders = false;
           settings_show_advanced = true;
+          # niri's screenshot-path moved here: Umbriel has no capture of its
+          # own, so the region/screen/window binds drive Noctalia.
+          screenshot = {
+            directory = "~/Pictures/Screenshots";
+            filename_pattern = "Screenshot from %Y-%m-%d %H-%M-%S";
+            append_mode_suffix = false;
+            format = "png";
+          };
         };
 
         theme = {
@@ -183,7 +191,6 @@ _: {
             "gtk3"
             "gtk4"
             "ghostty"
-            "niri"
             "luciole"
           ];
         };
