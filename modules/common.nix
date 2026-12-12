@@ -3,7 +3,6 @@ _: let
     pkgs,
     defaults,
     inputs,
-    config,
     ...
   }: {
     time.timeZone = defaults.system.timeZone;
@@ -17,30 +16,34 @@ _: let
       fish.enable = true;
       _1password.enable = true;
       _1password-gui.enable = true;
-
-      # Sets NH_FLAKE so plain `nh darwin switch` / `nh os switch` find the repo.
-      nh = {
-        enable = true;
-        flake = "${config.home.homeDirectory}/${defaults.paths.flake}";
-      };
     };
 
     fonts.packages = with pkgs; [maple-mono.NF];
 
-    sops = {
-      age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-    };
-
-    home.packages = [
-      inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-
-    home-manager.users.${defaults.user} = {
+    # Home-scoped options live here: this block is evaluated as a
+    # home-manager module, so `config` is the user's HM config.
+    home-manager.users.${defaults.user} = {config, ...}: {
       home = {
         username = defaults.user;
         sessionVariables.EDITOR = "nvim";
+        packages = [
+          inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
       };
-      programs.home-manager.enable = true;
+
+      sops = {
+        age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+      };
+
+      programs = {
+        home-manager.enable = true;
+
+        # Sets NH_FLAKE so plain `nh darwin switch` / `nh os switch` find the repo.
+        nh = {
+          enable = true;
+          flake = "${config.home.homeDirectory}/${defaults.paths.flake}";
+        };
+      };
     };
   };
 in {

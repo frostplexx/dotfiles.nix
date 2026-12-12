@@ -17,19 +17,14 @@ _: {
           useUasm = pkgs.stdenv.hostPlatform.isLinux;
         };
       };
-      initLua =
-        pkgs.writeText "init.lua"
-        /*
-        lua
-        */
-        ''
-          require("git"):setup {
-          	-- Order of status signs showing in the linemode
-          	order = 1500,
-          }
+      initLua = ''
+        require("git"):setup {
+        	-- Order of status signs showing in the linemode
+        	order = 1500,
+        }
 
-          require("starship"):setup()
-        '';
+        require("starship"):setup()
+      '';
       settings = {
         plugin.prepend_fetchers = [
           {
