@@ -3,56 +3,67 @@ _: {
     programs.sonora = {
       enable = true;
       settings = {
+        general = {
+          tray_icon = false;
+        };
+        window = {
+          os_fullscreen = false;
+        };
+        playback = {
+          player_bar_layout = "compact";
+          normalisation = true;
+        };
+        visualizer = {
+          enabled = true;
+          style = "wave";
+          screens = {
+            cover = true;
+            lyrics = true;
+            queue = true;
+          };
+        };
         appearance = {
           theme = "dark";
           adaptive_theme = true;
           ambient = true;
           ambient_motion = true;
-          visualizer = true;
-          visualizer_style = "wave";
-          visualizer_screens = {
-            cover = true;
-            lyrics = true;
-            queue = true;
-          };
-          player_bar_layout = "compact";
           rounding = "subtle";
           blur = true;
-          os_fullscreen = false;
         };
-        normalisation = true;
-        discord_presence = true;
-        lyrics_providers = [
-          "Local"
-          "Subsonic"
-          "Jellyfin"
-          "Spotify"
-          "YouTube Music"
-          "Apple Music"
-          "Musixmatch"
-          "LrcLib"
-        ];
-        lyrics_provider_priority = [
-          "Subsonic"
-          "Jellyfin"
-          "Local"
-          "Apple Music"
-          "Spotify"
-          "YouTube Music"
-          "Musixmatch"
-          "LrcLib"
-          "Kugou"
-          "NetEase"
-        ];
-        lyrics_word_synced_first = true;
-        karaoke_lyrics = true;
-        blur_lyrics = true;
-        romanized_lyrics = true;
+        discord.presence = true;
 
-        check_updates = false;
-        auto_update = false;
+        lyics = {
+          blur = true;
+          karaoke = true;
+          sources = [
+            "Local"
+            "Subsonic"
+            "Jellyfin"
+            "Spotify"
+            "YouTube Music"
+            "Apple Music"
+            "Musixmatch"
+            "LrcLib"
+          ];
+          priority = [
+            "Subsonic"
+            "Jellyfin"
+            "Local"
+            "Apple Music"
+            "Spotify"
+            "YouTube Music"
+            "Musixmatch"
+            "LrcLib"
+            "Kugou"
+            "NetEase"
+          ];
+          romanized = true;
+        };
 
-        tray_icon = false;
+        updates = {
+          install = false;
+          check = false;
+        };
       };
     };
   };
