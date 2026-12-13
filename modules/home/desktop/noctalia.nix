@@ -6,14 +6,14 @@ _: {
   }: let
     # Storm at sea with a foreground wave and a distant ship.
     wallpaperSrc = pkgs.fetchurl {
-      url = "https://media.githubusercontent.com/media/frostplexx/dotfiles-assets.nix/refs/heads/main/wallpapers/wallpaper.jpg";
-      hash = "sha256-bkT9b7BCrtyk9yXcGuqZilxlMy3ipSG34kWYaHrhCSc=";
+      url = "https://media.githubusercontent.com/media/frostplexx/dotfiles-assets.nix/refs/heads/main/wallpapers/the-star-catppuccin-mocha.png";
+      hash = "sha256-Ul6hz07CkQIJDVmyb9z2+3YrOr/VYCQauW1j2i0uMZg=";
     };
 
     # The picker needs a folder, not a single file.
     wallpaperDir = pkgs.runCommandLocal "noctalia-wallpapers" {} ''
       mkdir -p $out
-      ln -s ${wallpaperSrc} $out/wallpaper.jpg
+      ln -s ${wallpaperSrc} $out/the-star-catppuccin-mocha.png
     '';
 
     # GitHub profile picture, used as the shell avatar.
@@ -199,7 +199,7 @@ _: {
           enabled = true;
           fill_mode = "crop";
           directory = "${wallpaperDir}";
-          default.path = "${wallpaperDir}/wallpaper.jpg";
+          default.path = "${wallpaperDir}/the-star-catppuccin-mocha.png";
         };
 
         widget = {

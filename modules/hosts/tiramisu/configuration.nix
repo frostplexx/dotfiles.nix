@@ -27,17 +27,6 @@ _: {
       ];
     };
 
-    # Wake-on-LAN, matched by MAC
-    systemd.network.links."50-wol" = {
-      matchConfig.MACAddress = "74:56:3c:30:fc:b7";
-      linkConfig = {
-        NamePolicy = "keep kernel database onboard slot path";
-        AlternativeNamesPolicy = "database onboard slot path";
-        MACAddressPolicy = "persistent";
-        WakeOnLan = "magic";
-      };
-    };
-
     time.timeZone = defaults.system.timeZone;
     i18n.defaultLocale = defaults.system.locale;
 
@@ -210,35 +199,48 @@ _: {
 
     boot.plymouth.enable = true;
 
-    # Suspend-to-RAM used to "immediately" wake up: S3 only lasted 1-2s.
-    # The Samsung 970 EVO Plus asserts PCIe PME ~2s after its root port goes
-    # into D3, and this B550 board treats that as a wake event. Measured by
-    # arming one wake source at a time: root port 0000:00:01.1 (ACPI GPP0)
-    # reproduces it every time; the NVIDIA GPU, both xHCI controllers, the
-    # NIC and USB devices all sleep fine when armed alone.
-    # Nothing useful can wake a desktop through its SSD, so the port's wakeup
-    # stays disabled. sleep.target is reached before systemd-suspend runs, so
-    # re-asserting it there covers every suspend, not just boot.
-    systemd.services.disable-nvme-rootport-wakeup = {
-      description = "Disable spurious PME wakeup from the NVMe root port";
-      wantedBy = ["multi-user.target" "sleep.target"];
-      before = ["sleep.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${pkgs.bash}/bin/bash -c 'echo disabled > /sys/bus/pci/devices/0000:00:01.1/power/wakeup'";
+    systemd = {
+      # Suspend-to-RAM used to "immediately" wake up: S3 only lasted 1-2s.
+      # The Samsung 970 EVO Plus asserts PCIe PME ~2s after its root port goes
+      # into D3, and this B550 board treats that as a wake event. Measured by
+      # arming one wake source at a time: root port 0000:00:01.1 (ACPI GPP0)
+      # reproduces it every time; the NVIDIA GPU, both xHCI controllers, the
+      # NIC and USB devices all sleep fine when armed alone.
+      # Nothing useful can wake a desktop through its SSD, so the port's wakeup
+      # stays disabled. sleep.target is reached before systemd-suspend runs, so
+      # re-asserting it there covers every suspend, not just boot.
+      services.disable-nvme-rootport-wakeup = {
+        description = "Disable spurious PME wakeup from the NVMe root port";
+        wantedBy = ["multi-user.target" "sleep.target"];
+        before = ["sleep.target"];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.bash}/bin/bash -c 'echo disabled > /sys/bus/pci/devices/0000:00:01.1/power/wakeup'";
+        };
       };
-    };
 
-    systemd.user.services.steam = {
-      enable = true;
-      description = "Open Steam in the background at boot";
-      wantedBy = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      partOf = ["graphical-session.target"];
-      serviceConfig = {
-        ExecStart = "${config.programs.steam.package}/bin/steam -nochatui -nofriendsui -silent";
-        Restart = "on-failure";
-        RestartSec = "5s";
+      # Wake-on-LAN, matched by MAC
+      network.links."50-wol" = {
+        matchConfig.MACAddress = "74:56:3c:30:fc:b7";
+        linkConfig = {
+          NamePolicy = "keep kernel database onboard slot path";
+          AlternativeNamesPolicy = "database onboard slot path";
+          MACAddressPolicy = "persistent";
+          WakeOnLan = "magic";
+        };
+      };
+
+      user.services.steam = {
+        enable = true;
+        description = "Open Steam in the background at boot";
+        wantedBy = ["graphical-session.target"];
+        after = ["graphical-session.target"];
+        partOf = ["graphical-session.target"];
+        serviceConfig = {
+          ExecStart = "${config.programs.steam.package}/bin/steam -nochatui -nofriendsui -silent";
+          Restart = "on-failure";
+          RestartSec = "5s";
+        };
       };
     };
     hardware = {
