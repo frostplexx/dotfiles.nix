@@ -3,21 +3,21 @@
     "url": "https://github.com/raycast/extensions.git",
     "extensions": {
       "deepcast": {
-        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
+        "rev": "9c5f8d432acee3ef93ebb7e3849006c94c8068dd",
         "hash": "sha256-WHlhYPgTPr5TCHyBp4EKO3yUCHH3QbDZHpQyEsEecWs="
       },
       "homeassistant": {
-        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
-        "hash": "sha256-KoBJbk4ir/QPYuEkni0UrYRc8O8oJ88ecaHvFktDQVk="
+        "rev": "9c5f8d432acee3ef93ebb7e3849006c94c8068dd",
+        "hash": "sha256-n0xXch+/HOJ8c+WJA3AQ+c1VtP5O5jlwshjxNTd1d5s="
       },
       "obsidian": {
-        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
+        "rev": "9c5f8d432acee3ef93ebb7e3849006c94c8068dd",
         "hash": "sha256-rjc9WQLAzce4XPIbe2AO86l7TMhJrQqJNILFR5dQwJA=",
         "darwinOnly": true
       },
       "port-manager": {
-        "rev": "d2ade2e9b979c19049abaa0b81b97d837c2d0dd5",
-        "hash": "sha256-4FmZtoeJprNYcbeP24YqO+IqDp6/xsT9iYMM3Rg7W6k="
+        "rev": "9c5f8d432acee3ef93ebb7e3849006c94c8068dd",
+        "hash": "sha256-wmEIOD6nEXX631ZY/hwgtoiJZtqanDQMY6wFYYdaNNY="
       },
       "toothpick": {
         "rev": "a79448785b1bb8c6ccfa0e53e957b5812efab026",
@@ -31,19 +31,19 @@
     "url": "https://github.com/vicinaehq/extensions.git",
     "extensions": {
       "coffee": {
-        "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+        "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
         "hash": "sha256-qK5It2WpEjAu3wEFFTSA0A8Ca2S5zaqgrTd31XBRRec="
       },
       "github": {
-        "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+        "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
         "hash": "sha256-9163X86rG07ItAh0FczfRw0gISwD/cRUGx6pRBJqElM="
       },
       "nix": {
-        "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+        "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
         "hash": "sha256-OPxgKOoUBw9GVshdSF27QJFFaR8fVLGqDljIj8mZHow="
       },
       "process-manager": {
-        "rev": "85282aa0fee6a3b8563db89f1874833c9e33e231",
+        "rev": "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632",
         "hash": "sha256-Ev5GN0Bss6n91PG64wnSJg3gNcCozpywb0WYOhw9/ZI="
       }
     }
