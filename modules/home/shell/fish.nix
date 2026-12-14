@@ -32,6 +32,16 @@ _: {
         fi
       '';
 
+
+    # Download the btop catppuccin theme
+    xdg.configFile = {
+      #Btop theme
+      "btop/themes/catppuccin-mocha.theme" = {
+        source = "${inputs.catppuccin-btop}/themes/catppuccin_mocha.theme";
+      };
+    };
+
+
     programs = {
       man.package = pkgs.man;
 
@@ -115,6 +125,18 @@ _: {
         enable = true;
         enableFishIntegration = true;
       };
+
+
+    btop = {
+      enable = true;
+      settings = {
+        color_theme = "catppuccin-mocha";
+        theme_background = false;
+        # This causes problems or something
+        vim_keys = false;
+        update_ms = 700;
+      };
+    };
 
       # Better ls
       eza = {
