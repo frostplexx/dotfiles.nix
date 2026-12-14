@@ -168,13 +168,13 @@ _: {
                 };
               };
             };
-            "@benvp/audio-device" = {
-              entrypoints = {
-                "set-output-device" = {
-                  shortcut = "super+control+alt+O";
-                };
-              };
-            };
+            # "@benvp/audio-device" = {
+            #   entrypoints = {
+            #     "set-output-device" = {
+            #       shortcut = "super+control+alt+O";
+            #     };
+            #   };
+            # };
             "@marcjulian/obsidian" = {
               preferences = {
                 configFileName = ".obsidian";
