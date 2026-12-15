@@ -63,8 +63,8 @@ _: {
         compaction = {
           enabled = true;
         };
-        # defaultTools = ["+codemode"];
-        defaultTools = ["codemode" "bash"];
+        defaultTools = ["+codemode"];
+        # defaultTools = ["codemode" "bash"];
         hideThinkingBlock = true;
         quietStartup = true;
         enableInstallTelemetry = false;
