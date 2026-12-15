@@ -95,7 +95,6 @@ cd ~/dotfiles.nix
 - [ ] Reboot the computer or log out and back in for all the changes to take effect.
 - [ ] Log into 1Password and 1Password-cli
 - [ ] Enable SSH Agent and CLI integration in 1Password settings
-- [ ] Run `determinate-nixd login`
 - [ ] Run `gh auth login`
 - [ ] Run `jinx generate-ssh-hosts` to generate the hosts file from 1Password entries for easy access.
 - [ ] Seed the SOPS age key into iCloud Keychain (if not picked up by the installer):
