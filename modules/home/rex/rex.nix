@@ -5,16 +5,8 @@ _: {
     pkgs,
     ...
   }: let
-    # TODO: Change any setting without opening Settings. Almost every control in Settings now has an
-    # action for you and your agent. You can run it from the command palette, bind it to a key under
-    # Settings => Shortcuts or with rex.bind in init.lua, or call it with rex do, for example rex do
-    # client.setting.interface.panes.density value=compact. Switches toggle and lists step to the
-    # next choice when you give no value, and number settings take value, increase, decrease or
-    # reset. Setting rows in the command palette now show the key bound to them, and Developer Mode,
-    # its experiments and the SSH agent now have rows too. Rex imported themes live under
-    # Workspace.customThemes as JSON data, in the shape Rex writes when it imports a Ghostty theme.
-    # The palettes are built from the pinned Catppuccin theme files; Rex's generated 16-255 palette
-    # is left empty (extended palettes stay off).
+    # The palettes are hardcoded from the Catppuccin Ghostty themes; colors 16-255 are generated from
+    # them (extended palettes are on).
     hexDigits = {
       "0" = 0;
       "1" = 1;
@@ -36,7 +28,9 @@ _: {
 
     hexDigit = char: hexDigits.${lib.toLower char};
 
-    toRexColor = hex: {
+    toRexColor = color: let
+      hex = lib.removePrefix "#" color;
+    in {
       red = (hexDigit (builtins.substring 0 1 hex) * 16 + hexDigit (builtins.substring 1 1 hex)) / 255.0;
       green = (hexDigit (builtins.substring 2 1 hex) * 16 + hexDigit (builtins.substring 3 1 hex)) / 255.0;
       blue = (hexDigit (builtins.substring 4 1 hex) * 16 + hexDigit (builtins.substring 5 1 hex)) / 255.0;
@@ -48,41 +42,24 @@ _: {
       name,
       id,
       appearance,
-      file,
-    }: let
-      themeFile = pkgs.fetchurl file;
-      lines = lib.splitString "\n" (builtins.readFile themeFile);
-
-      namedColor = key: let
-        prefix = "${key} = ";
-        line = lib.findFirst (line: lib.hasPrefix prefix line) (throw "${file.name}: no ${key}") lines;
-      in
-        toRexColor (lib.removePrefix "#" (lib.removePrefix prefix line));
-
-      ansiPalette = let
-        entries = map (line: {
-          name = builtins.head (builtins.match "palette = ([0-9]+)=.*" line);
-          value = toRexColor (lib.removePrefix "#" (builtins.elemAt (builtins.match "palette = [0-9]+=(.*)" line) 0));
-        }) (lib.filter (line: lib.hasPrefix "palette = " line) lines);
-        byIndex = lib.listToAttrs entries;
-      in
-        lib.genList (index: byIndex.${toString index}) 16;
-    in {
+      fileName,
+      colors,
+    }: {
       inherit id name appearance;
       palette = {
-        ansi = ansiPalette;
-        background = namedColor "background";
-        foreground = namedColor "foreground";
-        cursor = namedColor "cursor-color";
-        cursorText = namedColor "cursor-text";
-        selectionBackground = namedColor "selection-background";
-        selectionForeground = namedColor "selection-foreground";
+        ansi = map toRexColor colors.ansi;
+        background = toRexColor colors.background;
+        foreground = toRexColor colors.foreground;
+        cursor = toRexColor colors.cursor;
+        cursorText = toRexColor colors.cursorText;
+        selectionBackground = toRexColor colors.selectionBackground;
+        selectionForeground = toRexColor colors.selectionForeground;
         paletteBase = {};
         paletteOverrides = {};
-        paletteGenerate = false;
+        paletteGenerate = true;
         paletteHarmonious = false;
       };
-      source.ghosttyFile.fileName = file.name;
+      source.ghosttyFile.fileName = fileName;
       createdAt = 0;
     };
 
@@ -92,10 +69,32 @@ _: {
       name = "Catppuccin Mocha";
       id = "custom-5B7A2A3C-1F4D-4E5A-9C8B-7D6E5F4A3B2C";
       appearance = "dark";
-      file = {
-        name = "catppuccin-mocha.conf";
-        url = "https://raw.githubusercontent.com/catppuccin/ghostty/b0b03ccee7ae8f16b13bd4fdfe267616defdb2b7/themes/catppuccin-mocha.conf";
-        hash = "sha256-/NwPBF9o16h5f/Xx06dniLwX3VO0Z8Bbe9Zb0UoBMx4=";
+      fileName = "catppuccin-mocha.conf";
+      colors = {
+        ansi = [
+          "#45475a"
+          "#f38ba8"
+          "#a6e3a1"
+          "#f9e2af"
+          "#89b4fa"
+          "#f5c2e7"
+          "#94e2d5"
+          "#a6adc8"
+          "#585b70"
+          "#f38ba8"
+          "#a6e3a1"
+          "#f9e2af"
+          "#89b4fa"
+          "#f5c2e7"
+          "#94e2d5"
+          "#bac2de"
+        ];
+        background = "#181825";
+        foreground = "#cdd6f4";
+        cursor = "#f5e0dc";
+        cursorText = "#11111b";
+        selectionBackground = "#353749";
+        selectionForeground = "#cdd6f4";
       };
     };
 
@@ -103,10 +102,32 @@ _: {
       name = "Catppuccin Latte";
       id = "custom-7C9E1B24-3D5A-4F68-9B0E-2A8F6D4C1E93";
       appearance = "light";
-      file = {
-        name = "catppuccin-latte.conf";
-        url = "https://raw.githubusercontent.com/catppuccin/ghostty/b0b03ccee7ae8f16b13bd4fdfe267616defdb2b7/themes/catppuccin-latte.conf";
-        hash = "sha256-S+V2DXWakPAHpwyhgZrgmrHbDIScRi8/O0RZD1EQrvU=";
+      fileName = "catppuccin-latte.conf";
+      colors = {
+        ansi = [
+          "#5c5f77"
+          "#d20f39"
+          "#40a02b"
+          "#df8e1d"
+          "#1e66f5"
+          "#ea76cb"
+          "#179299"
+          "#acb0be"
+          "#6c6f85"
+          "#d20f39"
+          "#40a02b"
+          "#df8e1d"
+          "#1e66f5"
+          "#ea76cb"
+          "#179299"
+          "#bcc0cc"
+        ];
+        background = "#eff1f5";
+        foreground = "#4c4f69";
+        cursor = "#dc8a78";
+        cursorText = "#eff1f5";
+        selectionBackground = "#d8dae1";
+        selectionForeground = "#4c4f69";
       };
     };
 
@@ -149,13 +170,13 @@ _: {
         "Workspace.appIconVisibility" = "dockOnly";
         "Workspace.appearance" = "dark";
         "Workspace.darkThemeID" = catppuccinMocha.id;
-        "Workspace.darkUsesExtendedThemePalette" = false;
+        "Workspace.darkUsesExtendedThemePalette" = true;
         "Workspace.hiddenChromeButtons" = ["commandPalette" "newTab"];
         "Workspace.inactivePaneFadeMode" = "none";
         "Workspace.insertPathShowsRecentPaths" = true;
         "Workspace.interfaceStyle" = "blendTheme";
         "Workspace.lightThemeID" = catppuccinLatte.id;
-        "Workspace.lightUsesExtendedThemePalette" = false;
+        "Workspace.lightUsesExtendedThemePalette" = true;
         "Workspace.notificationPosition" = "top-center";
         "Workspace.paneDensity" = "compact";
         "Workspace.shellIconTheme" = "default";
