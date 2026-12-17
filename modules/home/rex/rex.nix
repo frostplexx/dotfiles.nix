@@ -163,6 +163,8 @@ _: {
         "rex.server.tailnet-allow-tailnet-members" = true;
         "rex.server.tailnet-enabled" = true;
 
+        "Workspace.cursorShader" = "sweep";
+        "Workspace.cursorShadersEnabled" = false;
         "Workspace.activePaneBorderOpacity" = 0.5;
         "Workspace.activePaneBorderTransition" = "instant";
         "Workspace.animationStyle" = "snappy";
@@ -190,7 +192,9 @@ _: {
         # "Workspace.tabStyle" = "horizontal";
         "Workspace.tabsFillAvailableSpace" = true;
         "Workspace.terminalCopyOnSelect" = false;
+        "Workspace.terminalCursorRounded" = true;
         "Workspace.terminalCursorStyle" = "block";
+        "Workspace.terminalCursorThickness" = 1.0;
         "Workspace.terminalFontName" = "Maple Mono NF";
         "Workspace.terminalFontPointSize" = 13.0;
         "Workspace.terminalFontSmoothing" = false;
@@ -199,6 +203,7 @@ _: {
         "Workspace.terminalSelectionBackground" = "theme";
         "Workspace.terminalSelectionForeground" = "theme";
         "Workspace.terminalSelectionRoundedCorners" = true;
+        "Workspace.terminalSmoothCursorMovement" = true;
         "Workspace.terminalSmoothScrolling" = true;
         "Workspace.tintsPanesWithProgramBackground" = false;
         "Workspace.usesPaneGlass" = true;
