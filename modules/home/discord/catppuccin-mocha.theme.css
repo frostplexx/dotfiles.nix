@@ -1,0 +1,24 @@
+/**
+ * @name Catppuccin Mocha
+ * @description Catppuccin Mocha theme, using the official color palette
+ * @version 1.0.0
+ * @author cmyksoda
+ * @tags pastel, editor
+ * @source https://catppuccin.com
+ * @license MIT, Copyright (c) 2021 Catppuccin
+ */
+:root {
+  --bg-tertiary: #11111b;
+  --bg-secondary: #181825;
+  --bg-primary: #1e1e2e;
+  --bg-elevated: #313244;
+  --accent-color: #cba6f7;
+  --text-normal: #cdd6f4;
+  --text-muted: #7f849c;
+  --ui-border-color: #242436;
+  --text-link: #89b4fa;
+  --header-primary: #cdd6f4;
+  --mention-foreground: #89b4fa;
+  --channeltextarea-background: #313244;
+  --button-filled-brand-text: #11111b;
+}

@@ -354,6 +354,7 @@
         "macpacker"
         "skim"
         "slack"
+        "discord@canary"
       ];
     };
 

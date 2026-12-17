@@ -37,6 +37,10 @@ _: {
         space = spaces.comms;
       }
       {
+        id = "com.hnc.Discord";
+        space = spaces.comms;
+      }
+      {
         id = "com.hnc.DiscordPTB";
         space = spaces.comms;
       }

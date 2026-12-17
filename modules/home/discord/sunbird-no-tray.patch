@@ -1,0 +1,15 @@
+diff --git a/crates/ui-desktop/src/macos.rs b/crates/ui-desktop/src/macos.rs
+index 8788ef4..9d03e0e 100644
+--- a/crates/ui-desktop/src/macos.rs
++++ b/crates/ui-desktop/src/macos.rs
+@@ -238,7 +238,9 @@ impl DesktopHost for Host {
+    fn start_tray() {
+       static STARTED: Once = Once::new();
+       STARTED.call_once(|| {
+-         on_main(start_status_item);
++         if std::env::var_os("SUNBIRD_TRAY").is_some() {
++            on_main(start_status_item);
++         }
+          on_main(start_shortcuts);
+       });
+    }
