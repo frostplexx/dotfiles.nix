@@ -24,10 +24,11 @@ _: {
         };
       };
       config.plugins.sunbird = {
-        desktop-themes = {
-          enable = true;
-          theme = "file:catppuccin-mocha.theme.css";
-        };
+        # FIXME: Theme is ugly :(
+        # desktop-themes = {
+        #   enable = true;
+        #   theme = "file:catppuccin-mocha.theme.css";
+        # };
         bigger-stream-preview.enable = true;
         double-click-voice-channel.enable = true;
         fakenitro.enable = true;
