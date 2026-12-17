@@ -81,11 +81,11 @@ _: {
             toggle = "control+SPACE";
           };
           theme = {
-            dark = {
-              name = "catppuccin-mocha";
-            };
             light = {
-              name = "catppuccin-mocha";
+              name = "vicinae-dark";
+            };
+            dark = {
+              name = "vicinae-dark";
             };
           };
           telemetry = {
