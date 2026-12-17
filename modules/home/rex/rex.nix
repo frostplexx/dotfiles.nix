@@ -89,7 +89,7 @@ _: {
           "#94e2d5"
           "#bac2de"
         ];
-        background = "#181825";
+        background = "#11111b";
         foreground = "#cdd6f4";
         cursor = "#f5e0dc";
         cursorText = "#11111b";
