@@ -378,7 +378,7 @@
       # GUI apps
       moonlight-qt
       zoom-us
-      ghidra
+      # ghidra
     ];
 
     # Home Manager
