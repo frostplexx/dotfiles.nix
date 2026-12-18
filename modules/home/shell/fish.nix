@@ -87,6 +87,7 @@ _: {
       };
 
       shellAbbrs = {
+        oc = "opencode";
         ns = "jinx search";
         j = "jinx";
         chex = "chmod +x";
