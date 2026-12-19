@@ -168,7 +168,8 @@ _: {
         "Workspace.activePaneBorderOpacity" = 0.5;
         "Workspace.activePaneBorderTransition" = "instant";
         "Workspace.animationStyle" = "snappy";
-        "Workspace.toolbarBehavior" = "onHover";
+        # "Workspace.toolbarBehavior" = "onHover";
+        "Workspace.toolbarBehavior" = "always";
         "Workspace.appIconVisibility" = "dockOnly";
         "Workspace.appearance" = "dark";
         "Workspace.darkThemeID" = catppuccinMocha.id;
@@ -200,6 +201,8 @@ _: {
         "Workspace.terminalFontSmoothing" = false;
         "Workspace.terminalImproveTextContrast" = false;
         "Workspace.terminalPaddingColor" = "extend";
+        "Workspace.terminalPaddingX" = 10;
+        "Workspace.terminalPaddingY" = 0;
         "Workspace.terminalSelectionBackground" = "theme";
         "Workspace.terminalSelectionForeground" = "theme";
         "Workspace.terminalSelectionRoundedCorners" = true;
