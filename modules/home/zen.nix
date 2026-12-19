@@ -40,7 +40,8 @@ _: {
             "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
             "browser.tabs.warnOnClose" = true;
 
-            "privacy.resistFingerprinting" = true;
+# Keep this false, because turning it on breaks html canvas, and a lot of pages show fucked up images
+            "privacy.resistFingerprinting" = false;
 
             # Never clear history or site data when Zen closes
             "privacy.sanitize.sanitizeOnShutdown" = false;
