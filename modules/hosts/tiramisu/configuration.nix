@@ -279,6 +279,9 @@ _: {
       # this can't be used to log in remotely.
       initialPassword = "changeme";
       shell = pkgs.fish;
+      # Keep the user systemd manager running before login so Sunshine can
+      # serve the login greeter.
+      linger = true;
       extraGroups = ["wheel" "networkmanager" "video" "audio"];
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIxoqb81bUGp//jr1iYhEMSq7XhzWLtGAJJTu81heOxQ"

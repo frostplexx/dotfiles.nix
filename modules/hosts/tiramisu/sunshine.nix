@@ -1,6 +1,7 @@
 _: {
   flake.nixOSModules.sunshine = {
     config,
+    lib,
     pkgs,
     defaults,
     ...
@@ -54,6 +55,11 @@ _: {
         settings = {
           sunshine_name = config.networking.hostName;
           port = 48100;
+          # Started at boot via user lingering, before any Wayland session
+          # exists: KMS capture works from the greeter, and no tray means no
+          # dependency on a graphical session.
+          capture = "kms";
+          system_tray = "disabled";
         };
 
         applications = {
@@ -94,7 +100,15 @@ _: {
         serviceConfig.Restart = "on-failure";
         script = "${pkgs.python3}/bin/python3 ${steam-run-url-service-script}";
       };
-      sunshine.path = [steam-run-url];
+      sunshine = {
+        path = [steam-run-url];
+        # Run at boot via lingering (users.users.${defaults.user}.linger) so
+        # streaming is available at the login greeter, not just after login.
+        wantedBy = lib.mkForce ["default.target"];
+        partOf = lib.mkForce [];
+        wants = lib.mkForce [];
+        after = lib.mkForce [];
+      };
     };
 
     # Fix permissions for uinput device, required for mouse/keyboard input
