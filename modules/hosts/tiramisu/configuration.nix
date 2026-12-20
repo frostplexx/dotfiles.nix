@@ -116,6 +116,11 @@ _: {
     services = {
       power-profiles-daemon.enable = true;
 
+      # Secret Service provider for CEF/Electron apps (e.g. Discord Phoenix).
+      # Without it apps cannot store credentials securely and show a "No working
+      # keyring found" notice.
+      gnome.gnome-keyring.enable = true;
+
       # Caps Lock becomes the hyper key (Ctrl+Alt+Super), as on macOS where
       # Karabiner turns it into ctrl-alt-cmd. Tapping it does nothing.
       keyd = {
@@ -185,13 +190,6 @@ _: {
           keyboard.layout = "us";
           cursor.size = 24;
         };
-      };
-
-      # Autologin: greetd starts Umbriel directly at boot, then falls back to
-      # the greeter after logout.
-      greetd.settings.initial_session = {
-        command = "${config.programs.umbriel.package}/bin/start-umbriel";
-        inherit user;
       };
     };
 
