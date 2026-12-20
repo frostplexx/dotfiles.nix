@@ -263,7 +263,7 @@ _: {
         enable = true;
         extest.enable = true;
         protontricks.enable = true;
-        extraCompatPackages = [ pkgs.proton-ge-bin ];
+        extraCompatPackages = [pkgs.proton-ge-bin];
       };
       _1password.enable = true;
       _1password-gui = {
