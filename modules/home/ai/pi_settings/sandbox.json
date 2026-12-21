@@ -63,8 +63,8 @@
       "/tmp",
       "~/.ssh/known_hosts*",
       "~/Documents/Memex/2 Resources/Homelab",
-      "/Users/daniel/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
-      "/Users/daniel/.cache/nix"
+      "~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
+      "~/.cache/nix"
     ],
     "denyWrite": [
       ".env",

@@ -4,7 +4,7 @@
 -- 3. create a new worktree next to the repo
 -- 4. create a new session in the new worktree
 
-local terminal = "com.superlogical.terminal"
+local sessions = require("utils/sessions")
 
 local function trim(text)
     return (text:gsub("%s+$", ""))
@@ -92,24 +92,10 @@ rex.action({
             error(trim(result.stderr), 0)
         end
 
-        local created, create_err = rex.call("session.create", {
+        sessions.create({
             label = name,
-            initial_windows = {
-                {
-                    layout = rex.layout.block({
-                        flavor = terminal .. ".shell",
-                        options = { cwd = wt_path },
-                    }),
-                },
-            },
+            cwd = wt_path,
+            log_prefix = "session_worktree",
         })
-        if created == nil then
-            error(create_err, 0)
-        end
-
-        local queued, queue_err = pcall(rex.client.queue, "session.select", { session_id = created.session_id })
-        if not queued then
-            rex.log("warn", "session_worktree: created session but could not show it: " .. tostring(queue_err))
-        end
     end,
 })

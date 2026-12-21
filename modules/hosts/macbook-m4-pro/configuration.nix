@@ -26,13 +26,7 @@
 
     determinateNix.customSettings = defaults.nixSettings;
 
-    programs = {
-      opsops.enable = true;
-      _1password.enable = true;
-      _1password-gui = {
-        enable = true;
-      };
-    };
+    programs.opsops.enable = true;
 
     networking = {
       hostName = "macbook-m4-pro";
@@ -48,8 +42,6 @@
       ];
     };
 
-    time.timeZone = defaults.system.timeZone;
-
     # Security settings
     security.pam.services.sudo_local = {
       touchIdAuth = true;
@@ -57,15 +49,7 @@
     };
 
     # Fish shell
-    programs.fish = {
-      enable = true;
-      useBabelfish = true;
-    };
-
-    environment = {
-      pathsToLink = ["/share/fish"];
-      shells = [pkgs.fish];
-    };
+    programs.fish.useBabelfish = true;
 
     # User configuration
     users = {
@@ -213,11 +197,11 @@
           autohide-time-modifier = 0.4;
           persistent-apps = [
             "/Applications/Things3.app"
-            "/Users/daniel/Applications/Home Manager Apps/Zen Browser (Beta).app"
+            "/Users/${user}/Applications/Home Manager Apps/Zen Browser (Beta).app"
             "/Applications/Obsidian.app"
             "/Applications/Rex.app"
             # "/Applications/TIDAL.app/"
-            "/Users/daniel/Applications/Home Manager Apps/Sonora.app"
+            "/Users/${user}/Applications/Home Manager Apps/Sonora.app"
           ];
         };
         trackpad = {
@@ -365,7 +349,6 @@
 
     fonts.packages = with pkgs; [
       monocraft
-      maple-mono.NF
     ];
 
     environment.systemPackages = with pkgs; [
@@ -386,9 +369,7 @@
     home-manager.users.${user} = _: {
       home = {
         stateVersion = "26.05";
-        username = user;
         homeDirectory = "/Users/${user}";
-        sessionVariables.EDITOR = "nvim";
 
         # Development and CLI tools (tiramisu is gaming-only and doesn't get these)
         packages = with pkgs; [
@@ -409,7 +390,6 @@
           wget
         ];
       };
-      programs.home-manager.enable = true;
     };
   };
 }

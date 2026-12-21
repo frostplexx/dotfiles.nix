@@ -4,8 +4,8 @@ _: {
     lib,
     ...
   }: let
-    # Named workspaces in the same order as the AeroSpace spaces. Umbriel keeps
-    # them alive even when they have no windows.
+    # Named workspaces, ordered like AeroSpace's spaces except `games` replaces
+    # the macOS-only `notes` slot. Umbriel keeps them alive even when empty.
     workspaceNames = [
       "webui"
       "shell"

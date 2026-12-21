@@ -7,33 +7,12 @@ _: {
   }: let
     # The palettes are hardcoded from the Catppuccin Ghostty themes; colors 16-255 are generated from
     # them (extended palettes are on).
-    hexDigits = {
-      "0" = 0;
-      "1" = 1;
-      "2" = 2;
-      "3" = 3;
-      "4" = 4;
-      "5" = 5;
-      "6" = 6;
-      "7" = 7;
-      "8" = 8;
-      "9" = 9;
-      "a" = 10;
-      "b" = 11;
-      "c" = 12;
-      "d" = 13;
-      "e" = 14;
-      "f" = 15;
-    };
-
-    hexDigit = char: hexDigits.${lib.toLower char};
-
     toRexColor = color: let
       hex = lib.removePrefix "#" color;
     in {
-      red = (hexDigit (builtins.substring 0 1 hex) * 16 + hexDigit (builtins.substring 1 1 hex)) / 255.0;
-      green = (hexDigit (builtins.substring 2 1 hex) * 16 + hexDigit (builtins.substring 3 1 hex)) / 255.0;
-      blue = (hexDigit (builtins.substring 4 1 hex) * 16 + hexDigit (builtins.substring 5 1 hex)) / 255.0;
+      red = lib.fromHexString (builtins.substring 0 2 hex) / 255.0;
+      green = lib.fromHexString (builtins.substring 2 2 hex) / 255.0;
+      blue = lib.fromHexString (builtins.substring 4 2 hex) / 255.0;
       alpha = 1.0;
       colorSpace = "srgb";
     };

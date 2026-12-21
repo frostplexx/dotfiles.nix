@@ -119,8 +119,8 @@ _: {
         source =
           if pkgs.stdenv.hostPlatform.isDarwin
           then ./scripts
-          # tiramisu is gaming-only: skip functions that need Mac-only or dev
-          # tools (tmutil, ollama, sshfs, Tailscale app, UpSnap).
+          # tiramisu is gaming-only: skip functions that need macOS (tmutil,
+          # eduVPN) or are not worth exposing there (webp compression).
           else
             lib.fileset.toSource {
               root = ./scripts;

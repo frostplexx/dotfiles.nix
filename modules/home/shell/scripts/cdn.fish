@@ -1,5 +1,7 @@
 function cdn --description "Upload, ls or rm files on tiny-cdn"
-    set -gx SSH_AUTH_SOCK ~/"Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    if test (uname) = Darwin
+        set -gx SSH_AUTH_SOCK ~/"Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    end
     set -l base_url (set -q CDN_URL; and echo $CDN_URL; or echo https://cdn.ext.kuipr.de)
     set -l pubkey (set -q CDN_PUBKEY; and echo $CDN_PUBKEY; or echo ~/.ssh/cdn.pub)
 

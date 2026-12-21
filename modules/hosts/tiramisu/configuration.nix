@@ -27,7 +27,6 @@ _: {
       ];
     };
 
-    time.timeZone = defaults.system.timeZone;
     i18n.defaultLocale = defaults.system.locale;
 
     boot = {
@@ -255,7 +254,6 @@ _: {
     };
 
     programs = {
-      fish.enable = true;
       umbriel.enable = true;
       steam = {
         enable = true;
@@ -263,13 +261,9 @@ _: {
         protontricks.enable = true;
         extraCompatPackages = [pkgs.proton-ge-bin];
       };
-      _1password.enable = true;
-      _1password-gui = {
-        enable = true;
-        # Certain features, including CLI integration and system authentication support,
-        # require enabling PolKit integration on some desktop environments (e.g. Umbriel).
-        polkitPolicyOwners = [user];
-      };
+      # Certain features, including CLI integration and system authentication support,
+      # require enabling PolKit integration on some desktop environments (e.g. Umbriel).
+      _1password-gui.polkitPolicyOwners = [user];
     };
 
     users.users.${user} = {
@@ -349,9 +343,6 @@ _: {
       '';
     };
     environment = {
-      pathsToLink = ["/share/fish"];
-      shells = [pkgs.fish];
-
       # XWayland apps (Steam) read the cursor theme from the environment. The
       # Umbriel's cursor setting only covers Wayland clients.
       sessionVariables = {
@@ -379,7 +370,6 @@ _: {
 
     fonts.packages = with pkgs; [
       inter
-      maple-mono.NF
       (stdenvNoCC.mkDerivation {
         pname = "lucida-console";
         version = "1.60";
@@ -402,9 +392,7 @@ _: {
     home-manager.users.${user} = _: {
       home = {
         stateVersion = defaults.system.nixosVersion;
-        username = user;
         homeDirectory = "/home/${user}";
-        sessionVariables.EDITOR = "nvim";
 
         packages = with pkgs; [
           # Games
@@ -416,7 +404,6 @@ _: {
           wl-clipboard
         ];
       };
-      programs.home-manager.enable = true;
     };
   };
 }

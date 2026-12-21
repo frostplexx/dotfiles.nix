@@ -1,5 +1,5 @@
 ---@diagnostics disable: undefined-global, unused-local, unused-function
-
+local sessions = require("utils/sessions")
 
 -- Set project dir to be HOME/Projects
 local project_dir = os.getenv("HOME") .. "/Projects"
@@ -10,11 +10,22 @@ local project_dir = os.getenv("HOME") .. "/Projects"
 --      Projects/<host>/<user>/<repo>
 --      Projects/<folder>.local/<repo>
 --      Projects/<repo> (this should ne be used but oh well)
+local function run_fd(args)
+    local result, err = rex.exec({ "fd", table.unpack(args) }, { cwd = project_dir })
+    if result ~= nil then
+        return result, err
+    end
+    local user = os.getenv("USER")
+    if user then
+        return rex.exec({ "/etc/profiles/per-user/" .. user .. "/bin/fd", table.unpack(args) }, { cwd = project_dir })
+    end
+    return result, err
+end
+
 local function enumerate_projects()
     local projects = {}
-    local result, err = rex.exec(
-        { "/etc/profiles/per-user/daniel/bin/fd", "--type", "d", "--hidden", "-p", ".git/?$", "--max-depth", "4", "." },
-        { cwd = project_dir })
+    local result, err = run_fd(
+        { "--type", "d", "--hidden", "-p", ".git/?$", "--max-depth", "4", "." })
     if result then
         for line in result.stdout:gmatch("[^\r\n]+") do
             -- Remove leading ./ and trailing .git from the line
@@ -28,14 +39,8 @@ local function enumerate_projects()
 end
 
 
-local function app_client_id()
-    local clients = rex.call("client.list")
-    for _, client in ipairs(clients and clients.clients or {}) do
-        if client.info and client.info.kind == "app" and client.connection_state == "connected" then
-            return client.client_id
-        end
-    end
-    return nil
+local function project_title(project)
+    return (project:gsub("^[^/]*%.[^/]*/", ""))
 end
 
 
@@ -44,7 +49,7 @@ local function project_items()
     for _, project in ipairs(enumerate_projects()) do
         table.insert(items, {
             id = project,
-            title = project:gsub("^[^/]*%.[^/]*/", ""),
+            title = project_title(project),
             subtitle = "~/Projects/" .. project,
             icon = "folder",
         })
@@ -75,40 +80,12 @@ rex.action({
 
         local project_path = project_dir .. "/" .. project
         print("Selected project: " .. project_path)
-        -- create a new session with the selected project as the cwd
-        local created, err = rex.call("session.create", {
-            label = " " .. project:gsub("^[^/]*%.[^/]*/", ""),
-            initial_windows = {
-                {
-                    layout = rex.layout.block({
-                        flavor = "com.superlogical.terminal.shell",
-                        options = { cwd = project_path },
-                    }),
-                },
-            },
+        sessions.create({
+            label = " " .. project_title(project),
+            cwd = project_path,
+            flavor = "com.superlogical.terminal.shell",
+            log_prefix = "sessionizer",
         })
-        if err then
-            error(err)
-        end
-
-        -- Shows the new session. Needs Remote Control turned on in Rex Settings;
-        -- the session exists either way.
-        local app_client = app_client_id()
-        local select_err
-        if app_client then
-            _, select_err = rex.call("client.perform", {
-                client_id = app_client,
-                action = "session.select",
-                args = { session_id = created.session_id },
-            })
-        end
-        if select_err then
-            -- When Rex.app dispatched the action itself, queueing it back is enough.
-            local queued, queue_err = pcall(rex.client.queue, "session.select", { session_id = created.session_id })
-            if not queued or queue_err then
-                rex.log("warn", "sessionizer: created session but could not show it: " .. tostring(queue_err))
-            end
-        end
     end,
 })
 

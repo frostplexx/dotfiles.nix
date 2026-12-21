@@ -5,6 +5,14 @@
 # Supports interactive commit selection for rollback to any point in history
 
 set -g STATUS_SCRIPT "$HOME/dotfiles.nix/modules/apps/jinx/lib/status.sh"
+set -g _ROLLBACK_TEMP_FILES
+
+function cleanup_temp_files
+    for file in $_ROLLBACK_TEMP_FILES
+        rm -f $file
+    end
+    set -e _ROLLBACK_TEMP_FILES
+end
 
 # Check prerequisites
 function check_prerequisites
@@ -84,7 +92,7 @@ function get_lock_from_commit
     echo $target_lock
 end
 
-# Get previous flake.lock from git (legacy function for backward compatibility)
+# Get flake.lock from the previous commit (HEAD^), falling back to HEAD
 function get_previous_lock
     set -l flake_dir $argv[1]
     set prev_lock (mktemp)
@@ -110,21 +118,16 @@ function get_input_nodes
     set -l lock_file $argv[1]
     set -l input_name $argv[2]
 
-    # Get nodes for this input (can be string or array)
-    set -l nodes_json (jq -c --arg input "$input_name" '.nodes.root.inputs[$input]' $lock_file 2>/dev/null)
+    set -l nodes (jq -r --arg input "$input_name" '
+        (.nodes.root.inputs[$input] // empty)
+        | if type == "array" then .[] else . end
+    ' $lock_file 2>/dev/null)
 
-    if test "$nodes_json" = null -o -z "$nodes_json"
+    if test (count $nodes) -eq 0
         return 1
     end
 
-    # Handle both string and array cases
-    if string match -q '"*"' $nodes_json
-        # Single node (string) - remove quotes
-        echo (echo $nodes_json | sed 's/"//g')
-    else
-        # Multiple nodes (array) - extract each element
-        echo $nodes_json | jq -r '.[]'
-    end
+    printf '%s\n' $nodes
 end
 
 # Get revision for a node
@@ -187,12 +190,6 @@ function get_changed_inputs
     set -l target_lock $argv[2]
     set -l current_lock "$flake_dir/flake.lock"
     set -l changed_entries
-    
-    # If no target lock provided, get from previous commit
-    if test -z "$target_lock"
-        set target_lock (get_previous_lock $flake_dir)
-        set -g _cleanup_target_lock $target_lock
-    end
 
     # Get all input names from current lock
     set -l inputs (jq -r '.nodes.root.inputs | keys[]' $current_lock)
@@ -202,31 +199,18 @@ function get_changed_inputs
             continue
         end
 
-        # Get nodes for this input from both locks
-        set -l current_nodes_raw (get_input_nodes $current_lock $input)
-        set -l prev_nodes_raw (get_input_nodes $target_lock $input)
-
-        # Convert to arrays
-        set -l current_nodes_arr
-        set -l prev_nodes_arr
-
-        if test -n "$current_nodes_raw"
-            set current_nodes_arr (string split '\n' $current_nodes_raw)
-        end
-
-        if test -n "$prev_nodes_raw"
-            set prev_nodes_arr (string split '\n' $prev_nodes_raw)
-        end
-
-        set -l total_nodes (count $current_nodes_arr)
+        # Nodes for this input from both locks (can be a single node or an array)
+        set -l current_nodes (get_input_nodes $current_lock $input)
+        set -l prev_nodes (get_input_nodes $target_lock $input)
+        set -l total_nodes (count $current_nodes)
 
         # Compare each node
         for i in (seq 1 $total_nodes)
-            set -l curr_node $current_nodes_arr[$i]
+            set -l curr_node $current_nodes[$i]
             set -l prev_node ""
 
-            if test $i -le (count $prev_nodes_arr)
-                set prev_node $prev_nodes_arr[$i]
+            if test $i -le (count $prev_nodes)
+                set prev_node $prev_nodes[$i]
             end
 
             set -l current_rev (get_node_revision $current_lock $curr_node)
@@ -239,17 +223,10 @@ function get_changed_inputs
             # Check if revision changed
             if test "$current_rev" != "$prev_rev" -a -n "$current_rev"
                 set -l node_url (get_node_url $current_lock $curr_node)
-                # Fixed: ensure all 7 parameters are passed correctly
                 set -l formatted_entry (format_change_entry $input $curr_node $prev_rev $current_rev $node_url $i $total_nodes)
                 set changed_entries $changed_entries $formatted_entry
             end
         end
-    end
-
-    # Only cleanup if we created the target lock ourselves
-    if set -q _cleanup_target_lock
-        rm -f $_cleanup_target_lock
-        set -e _cleanup_target_lock
     end
 
     if test (count $changed_entries) -eq 0
@@ -286,13 +263,11 @@ function revert_inputs
         return 0
     end
 
-    # If no target lock provided, get from previous commit
-    set -l cleanup_lock 0
     if test -z "$target_lock"
-        set target_lock (get_previous_lock $flake_dir)
-        set cleanup_lock 1
+        echo "$(set_color red) Error: no target flake.lock provided$(set_color normal)"
+        return 1
     end
-    
+
     set -l new_lock (mktemp)
     cp "$flake_dir/flake.lock" $new_lock
 
@@ -318,6 +293,7 @@ function revert_inputs
             mv $new_lock.tmp $new_lock
             set reverted_count (math $reverted_count + 1)
         else
+            rm -f $new_lock.tmp
             echo "$(set_color red) Error: Failed to update node $node_name$(set_color normal)"
         end
     end
@@ -330,11 +306,7 @@ function revert_inputs
         echo "$(set_color yellow) No inputs were reverted$(set_color normal)"
     end
 
-    # Clean up
-    if test $cleanup_lock -eq 1
-        rm -f $target_lock
-    end
-    rm -f $new_lock
+    rm -f $new_lock $new_lock.tmp
 end
 
 # Main function
@@ -375,21 +347,22 @@ function main
     else
         # Interactive mode: let user pick a commit
         set target_commit (pick_commit $flake_dir)
-        
+
         if test -z "$target_commit"
             echo "$(set_color yellow) No commit selected. Exiting.$(set_color normal)"
             return 0
         end
-        
+
         echo ""
         echo "$(set_color cyan)󰜘  Comparing current flake.lock against commit: $(set_color yellow)$target_commit$(set_color normal)"
         $STATUS_SCRIPT working "Comparing flake.lock"
-        
+
         set target_lock (get_lock_from_commit $flake_dir $target_commit)
         if test $status -ne 0
             return 1
         end
     end
+    set -a _ROLLBACK_TEMP_FILES $target_lock
 
     # Get changed inputs
     set -l changed_inputs_output (get_changed_inputs $flake_dir $target_lock)
@@ -398,7 +371,7 @@ function main
     if test $get_inputs_status -ne 0
         echo ""
         echo "$(set_color cyan) No changes detected between current flake.lock and $target_commit$(set_color normal)"
-        rm -f $target_lock
+        cleanup_temp_files
         return 0
     end
 
@@ -410,7 +383,7 @@ function main
 
     if test (count $selected_inputs) -eq 0
         echo "$(set_color yellow) No inputs selected. Exiting.$(set_color normal)"
-        rm -f $target_lock
+        cleanup_temp_files
         return 0
     end
 
@@ -428,16 +401,14 @@ function main
 
     if not string match -qi 'y*' $confirm
         echo "$(set_color yellow) Operation cancelled.$(set_color normal)"
-        rm -f $target_lock
+        cleanup_temp_files
         return 0
     end
 
     # Revert the selected inputs
     $STATUS_SCRIPT working "Reverting flake inputs"
     revert_inputs $flake_dir $target_lock $selected_inputs
-    
-    # Cleanup
-    rm -f $target_lock
+    cleanup_temp_files
 end
 
 # Run main function
