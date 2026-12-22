@@ -1,5 +1,4 @@
-local terminal = "com.superlogical.terminal"
-
+local sessions = require("utils/sessions")
 
 -- list of random names for scratch sessions, to avoid collisions with existing sessions
 local names = {
@@ -44,27 +43,10 @@ rex.action({
         local cwd = (tempdir and tempdir.stdout or ""):gsub("%s+$", "") 
 
 
-        local created, err = rex.call("session.create", {
+        sessions.create({
             label = " scratch: " .. session_name,
-            initial_windows = {
-                {
-                    -- window_label = "scratch: " .. session_name,
-                    layout = rex.layout.block({
-                        flavor = terminal .. ".shell",
-                        options = { cwd = cwd },
-                    }),
-                },
-            },
+            cwd = cwd,
+            log_prefix = "scratchspace",
         })
-        if err then
-            error(err)
-        end
-
-        -- Shows the new session. Needs Remote Control turned on in Rex Settings;
-        -- the session exists either way.
-        local ok, select_err = pcall(rex.client.queue, "session.select", { session_id = created.session_id })
-        if not ok then
-            rex.log("warn", "scratchspace: created scratch session but could not show it: " .. tostring(select_err))
-        end
     end,
 })

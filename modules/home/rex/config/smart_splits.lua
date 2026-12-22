@@ -8,7 +8,8 @@ local vim_programs = { "^n?vim" }
 -- (lazygit uses ctrl+j/k to move commits)
 local focus_passthrough_programs = { "^n?vim", "^lazygit$" }
 
-local focused_block_id = require("utils/focus").focused_block_id
+local focus = require("utils/focus")
+local focused_block_id = focus.focused_block_id
 
 -- Send `keyspec` ("ctrl+j", "alt+h": one modifier and one letter) straight to
 -- `block_id`. pane.send_key through rex.client.queue does not reach a program
@@ -174,21 +175,6 @@ rex.action({
 local float_resize_step = 0.05
 local float_min_size = 0.1
 
-local function floating_layer_of(block_id)
-    local view = rex.session.view({})
-    for _, window in ipairs(view and view.windows or {}) do
-        for _, layer in ipairs(window.layers or {}) do
-            if layer.kind == "floating" then
-                for _, block in ipairs(layer.blocks or {}) do
-                    if block.block_id == block_id then
-                        return layer
-                    end
-                end
-            end
-        end
-    end
-end
-
 local function resize_floating_layer(layer, direction)
     local b = layer.bounds or {}
     local x, y, w, h = b[1] or b.x, b[2] or b.y, b[3] or b.w, b[4] or b.h
@@ -220,7 +206,7 @@ rex.action({
             send_key_to(ctx, block_id, args.key)
             return
         end
-        local layer = floating_layer_of(block_id)
+        local layer = focus.floating_layer_with_block(block_id)
         if layer then
             resize_floating_layer(layer, args.direction)
             return

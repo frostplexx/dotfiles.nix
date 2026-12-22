@@ -1,5 +1,6 @@
 _: {
   flake.homeManagerModules.vicinae = {
+    config,
     pkgs,
     lib,
     ...
@@ -67,8 +68,7 @@ _: {
         settings = {
           notes = {
             "preferences" = {
-              # TODO: Make this not hardcoded
-              "defaultDirectory" = "/Users/daniel/Documents/Memex/0 Inbox";
+              "defaultDirectory" = "${config.home.homeDirectory}/Documents/Memex/0 Inbox";
               "directories" = [];
             };
           };
@@ -178,7 +178,7 @@ _: {
             "@marcjulian/obsidian" = {
               preferences = {
                 configFileName = ".obsidian";
-                vaultPath = "/Users/daniel/Documents/Memex";
+                vaultPath = "${config.home.homeDirectory}/Documents/Memex";
               };
               entrypoints = {
                 appendTaskCommand = {

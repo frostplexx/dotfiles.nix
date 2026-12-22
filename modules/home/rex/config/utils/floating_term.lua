@@ -1,4 +1,5 @@
 ---@diagnostics disable: undefined-global, unused-local, unused-function
+local focus = require("utils/focus")
 local terminal = "com.superlogical.terminal"
 local bounds = { 0.05, 0.05, 0.9, 0.9 }
 
@@ -31,30 +32,13 @@ local function open_float(ctx, command, label)
 end
 
 
-local function floating_block(view, label)
-    for _, window in ipairs(view.windows or {}) do
-        if window.window_id == view.active_window_id then
-            for _, layer in ipairs(window.layers or {}) do
-                if layer.kind == "floating" then
-                    for _, block in ipairs(layer.blocks or {}) do
-                        if block.label == label then
-                            return layer
-                        end
-                    end
-                end
-            end
-        end
-    end
-end
-
-
 local function close_float(label)
     local view, err = rex.session.view({})
     if err then
         error(err)
     end
 
-    local layer = floating_block(view, label)
+    local layer = focus.floating_layer_with_label(label, view)
     if not layer then
         return false
     end
@@ -72,7 +56,7 @@ local function toggle_float(ctx, command, label)
         error(err)
     end
 
-    local layer = floating_block(view, label)
+    local layer = focus.floating_layer_with_label(label, view)
     if layer then
         local minimized = layer.state == "minimized"
         local _, set_err = rex.session.set_layer_state({

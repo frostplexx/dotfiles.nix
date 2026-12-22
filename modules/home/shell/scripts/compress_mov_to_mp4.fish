@@ -1,3 +1,7 @@
+function __compress_mov_to_mp4_status --argument-names state message
+    printf '\e]7501;state=%s:app=ffmpeg:msg=%s\e\\' $state (printf '%s' $message | base64 | tr -d '\n')
+end
+
 function compress_mov_to_mp4
     if test (count $argv) -ne 1
         echo (set_color red)"Usage: compress_mov_to_mp4 input.mov"(set_color normal)
@@ -33,7 +37,8 @@ function compress_mov_to_mp4
     echo (set_color yellow)"Duration:"(set_color normal) $duration (set_color yellow)"seconds"(set_color normal)
     echo (set_color yellow)"Target video bitrate:"(set_color normal) $video_bitrate_k (set_color yellow)"kbps"(set_color normal)
 
-    printf '\e]7501;state=working:app=ffmpeg:msg=%s\e\\' (printf '%s' "Compressing "(path basename $input_file) | base64 | tr -d '\n')
+    set -l input_name (path basename $input_file)
+    __compress_mov_to_mp4_status working "Compressing $input_name"
 
     # Two-pass encoding for better quality at target bitrate
     echo (set_color green)"Pass 1/2: Analyzing video..."(set_color normal)
@@ -49,7 +54,7 @@ function compress_mov_to_mp4
         -f null /dev/null
 
     if test $status -ne 0
-        printf '\e]7501;state=error:app=ffmpeg:msg=%s\e\\' (printf '%s' "Pass 1 failed" | base64 | tr -d '\n')
+        __compress_mov_to_mp4_status error "Pass 1 failed"
         return 1
     end
 
@@ -69,7 +74,7 @@ function compress_mov_to_mp4
         "Compressed-$output_file"
 
     if test $status -ne 0
-        printf '\e]7501;state=error:app=ffmpeg:msg=%s\e\\' (printf '%s' "Pass 2 failed" | base64 | tr -d '\n')
+        __compress_mov_to_mp4_status error "Pass 2 failed"
         return 1
     end
 
@@ -86,6 +91,6 @@ function compress_mov_to_mp4
     echo (set_color green)"Final file size:"(set_color normal) $final_size_mb (set_color green)"MB"(set_color normal)
     echo (set_color green)"Time taken:"(set_color normal) $duration_time (set_color green)"seconds"(set_color normal)
 
-    printf '\e]7501;state=done:app=ffmpeg:msg=%s\e\\' (printf '%s' "Compressed Compressed-$output_file" | base64 | tr -d '\n')
+    __compress_mov_to_mp4_status done "Compressed $output_file"
 
 end

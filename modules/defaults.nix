@@ -41,8 +41,10 @@
     };
   };
 
-  config.flake.defaults = {
+  config.flake.defaults = let
     user = "daniel";
+  in {
+    inherit user;
 
     # Nix settings shared by every host; hosts add their own on top.
     nixSettings = {
@@ -80,7 +82,7 @@
       #   sha256 = "sha256-bkT9b7BCrtyk9yXcGuqZilxlMy3ipSG34kWYaHrhCSc=";
       # };
 
-      wallpaper = "/Users/daniel/Library/Mobile\ Documents/com\~apple\~CloudDocs/Images/Wallpaper/POKX9v.png";
+      wallpaper = "/Users/${user}/Library/Mobile\ Documents/com\~apple\~CloudDocs/Images/Wallpaper/POKX9v.png";
 
       accent_color = "89b4fa";
       transparent_terminal = true;

@@ -18,14 +18,12 @@ _: let
       text = ''
         justfile="$HOME/dotfiles.nix/modules/apps/jinx/justfile"
         status="$HOME/dotfiles.nix/modules/apps/jinx/lib/status.sh"
-        report=0
-
+        # Report status for every recipe except help/list and read-only queries.
+        # Opting out here (instead of listing every recipe) keeps new recipes working.
+        report=1
         case "''${1:-}" in
-          deploy|d|build|deploy-remote|rollback|search|edit-secret|generate-ssh-hosts|\
-          check|doctor|clean|optimise|repair|install-tidaluna|exclude-node-modules|\
-          set-hidpi|flush-dns|update|u|update-inputs|update-input|changelog|\
-          rollback-inputs|merge-updates)
-            report=1
+          ""|help|--help|-h|--list|--summary|--dump|--choose|look|tree|info|lint)
+            report=0
             ;;
         esac
 
