@@ -74,6 +74,7 @@ _: {
         "Song Downloader"
         "NoBuffer"
         "ListenBrainz"
+        "DiscordRPC"
       ];
 
       # To list store names and keys: const idb = await luna.core.ReactiveStore.getStore("@luna/pluginStorage").dump(); console.log(JSON.stringify(idb, null, 2));
