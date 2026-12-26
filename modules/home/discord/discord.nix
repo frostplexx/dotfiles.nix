@@ -1,5 +1,6 @@
 _: {
   flake.homeManagerModules.nixcord = {
+    lib,
     pkgs,
     config,
     inputs,
@@ -18,7 +19,14 @@ _: {
         clientMod = "sunbird";
         sunbird = {
           package = sunbird.overrideAttrs (old: {
-            patches = (old.patches or []) ++ [./sunbird-no-tray.patch];
+            patches =
+              lib.filter (
+                p: !(lib.hasSuffix "external-launcher.patch" (toString p))
+              ) (old.patches or [])
+              ++ [
+                ./sunbird-external-launcher.patch
+                ./sunbird-no-tray.patch
+              ];
           });
           themes.catppuccin-mocha = ./catppuccin-mocha.theme.css;
         };
