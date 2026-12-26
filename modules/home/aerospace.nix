@@ -83,8 +83,8 @@ _: {
     };
   in {
     programs.aerospace = {
-      enable = true;
-      launchd.enable = true;
+      enable = false;
+      launchd.enable = false;
       # stdenv's fixupPhase strips the app bundle, which invalidates its code
       # signature (adhoc, Info.plist not bound). TCC then has no bundle identity
       # to prompt for, so AeroSpace never gets Accessibility permission.
