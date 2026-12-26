@@ -4,17 +4,15 @@ _: {
     lib,
     ...
   }: let
-    # Rename a space here only. The keys are stable identifiers, the values are
-    # the AeroSpace workspace names. All names are 5 characters.
     spaces = {
-      web = "webui";
-      term = "shell";
-      notes = "notes";
-      comms = "comms";
-      music = "music";
-      tasks = "tasks";
-      mail = "email";
-      dev = "build";
+      web = "1-webui";
+      term = "2-shell";
+      notes = "3-notes";
+      comms = "4-comms";
+      music = "5-music";
+      tasks = "6-tasks";
+      mail = "7-email";
+      dev = "8-build";
     };
 
     # Windows of these apps tile and are sent to their workspace; every other
@@ -83,8 +81,8 @@ _: {
     };
   in {
     programs.aerospace = {
-      enable = false;
-      launchd.enable = false;
+      enable = true;
+      launchd.enable = true;
       # stdenv's fixupPhase strips the app bundle, which invalidates its code
       # signature (adhoc, Info.plist not bound). TCC then has no bundle identity
       # to prompt for, so AeroSpace never gets Accessibility permission.
@@ -93,6 +91,12 @@ _: {
       });
       settings = {
         config-version = 2;
+
+        # Launch SwipeAeroSpace alongside AeroSpace so three-finger swipes
+        # switch workspaces.
+        after-startup-command = [
+          "exec-and-forget open '${pkgs.swipeaerospace}/Applications/SwipeAeroSpace.app'"
+        ];
 
         # config-version 2 has no implicit persistent workspaces anymore.
         persistent-workspaces = lib.attrValues spaces;
