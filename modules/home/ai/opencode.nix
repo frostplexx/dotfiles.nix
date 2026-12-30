@@ -6,8 +6,6 @@ _: {
     ...
   }: let
     # Vendored from opencode v2.5.1 (packages/tui/src/theme/assets/catppuccin.json)
-    # so evaluating a config never has to build a fetchurl derivation (IFD),
-    # which broke cross-platform evaluation (e.g. Darwin config on Linux CI).
     catppuccin = builtins.fromJSON (builtins.readFile ./opencode/catppuccin.json);
   in {
     # OpenCode stores service settings (including pairing credentials) in
