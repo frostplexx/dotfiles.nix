@@ -4,6 +4,9 @@
     "enabled": true
   },
   "schedule": [
+    "before 5am"
+  ],
+  "automergeSchedule": [
     "at any time"
   ],
   "automerge": true,

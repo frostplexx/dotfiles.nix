@@ -1,0 +1,22 @@
+name: build-ci-targets
+description: Build every ciTargets entry for one Nix system with nix-fast-build
+
+inputs:
+  system:
+    description: Nix system key under ciTargets (e.g. x86_64-linux)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Build with nix-fast-build
+      shell: bash
+      run: |
+        # Cachix pushes built paths through its post-build hook.
+        nix shell nixpkgs#nix-fast-build nixpkgs#nix-eval-jobs --command \
+          nix-fast-build \
+            --flake ".#ciTargets.${{ inputs.system }}" \
+            --no-nom \
+            --skip-cached \
+            2>&1 | tee build-output.txt
+        exit "${PIPESTATUS[0]}"

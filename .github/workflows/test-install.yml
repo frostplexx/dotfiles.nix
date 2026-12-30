@@ -26,9 +26,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set hostname
-        run: sudo scutil --set HostName macbook-pro-m1
-
       - name: Install jq
         run: brew install jq
 
@@ -84,6 +81,5 @@ jobs:
           echo "✓ All function tests passed!"
           EOF
 
-          chmod +x test_functions.sh
           bash test_functions.sh
 
