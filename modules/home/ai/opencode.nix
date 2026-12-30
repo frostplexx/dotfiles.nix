@@ -5,10 +5,10 @@ _: {
     pkgs,
     ...
   }: let
-    catppuccin = builtins.fromJSON (builtins.readFile (pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/anomalyco/opencode/v2.5.1/packages/tui/src/theme/assets/catppuccin.json";
-      hash = "sha256-KMCkyWYEtIDn4EFpn4/dfopYbIKo/ZA9Z07QitRLOds=";
-    }));
+    # Vendored from opencode v2.5.1 (packages/tui/src/theme/assets/catppuccin.json)
+    # so evaluating a config never has to build a fetchurl derivation (IFD),
+    # which broke cross-platform evaluation (e.g. Darwin config on Linux CI).
+    catppuccin = builtins.fromJSON (builtins.readFile ./opencode/catppuccin.json);
   in {
     # OpenCode stores service settings (including pairing credentials) in
     # service.json, outside the declarative opencode.json. Merge the flag in so
