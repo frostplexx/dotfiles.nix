@@ -58,6 +58,21 @@ _: {
         autoupdate = true;
         model = "opencode/deepseek-v4.1-flash";
         snapshots = false;
+        "providers" = {
+          "strata" = {
+            "name" = "Strata";
+            "env" = ["STRATA_API_KEY"];
+            "package" = "@opencode/ai/providers/openai-compatible";
+            "settings" = {
+              "baseURL" = "http://100.124.168.90:8080/v1";
+            };
+            "models" = {
+              "qwen4-35b-a3b-compact" = {
+                "name" = "Qwen 4";
+              };
+            };
+          };
+        };
       };
       themes.catppuccin-transparent =
         catppuccin
