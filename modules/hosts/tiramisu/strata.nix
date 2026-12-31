@@ -4,7 +4,7 @@ _: {
     # Container Toolkit generates the CDI spec that passes the GPU into it
     # via `--device nvidia.com/gpu=all`.
     virtualisation = {
-      podman.enable = false;
+      podman.enable = lib.mkForce false;
 
       oci-containers = {
         backend = "podman";
