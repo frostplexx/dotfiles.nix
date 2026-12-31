@@ -60,6 +60,7 @@ _: {
           # dependency on a graphical session.
           capture = "kms";
           system_tray = "disabled";
+          csrf_allowed_origins = "https://100.124.168.90:48101";
         };
 
         applications = {
