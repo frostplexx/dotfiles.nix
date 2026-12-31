@@ -14,9 +14,9 @@ _: {
           image = "ghcr.io/niko1221/strata:0.2.47-cuda13";
           autoStart = true;
 
-          # Localhost only. Publish 0.0.0.0:8080:8080 to reach it from the LAN
-          # (the container always requires the API key).
-          ports = ["127.0.0.1:8080:8080"];
+          # Reachable on the LAN and the NetBird overlay; the container always
+          # requires the API key for /v1 requests.
+          ports = ["0.0.0.0:8080:8080"];
 
           volumes = ["strata-data:/data"];
           devices = ["nvidia.com/gpu=all"];

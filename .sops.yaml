@@ -7,7 +7,7 @@ creation_rules:
   # Host secrets: encrypted to both the personal key (editing from the Mac via
   # `jinx edit-secret`) and the host key (decryption during activation).
   - path_regex: modules/hosts/tiramisu/secrets\.yaml$
-    age: age1j34fef9lh8jpmrgcxzexfx624ydzupffzh2u0h4xduzc6l9pevjq2tklnh
+    age: age1j34fef9lh8jpmrgcxzexfx624ydzupffzh2u0h4xduzc6l9pevjq2tklnh,age18g965usuzg2ph945qt4fd7rn0g7sfc93plxklzjs48zza2cnh4csmhs0vd
   - path_regex: .*
     age: age1j34fef9lh8jpmrgcxzexfx624ydzupffzh2u0h4xduzc6l9pevjq2tklnh
 onepassworditem: op://Personal/dotfiles-age/Private Key
