@@ -114,9 +114,6 @@ jobs:
     if: github.event_name != 'push'
     needs: [detect-configs]
     runs-on: ${{ matrix.os }}
-    # A full rebuild of tiramisu (sunbird + cachyos kernel) takes ~70 minutes
-    # uncached, which previously exceeded the old 60-minute timeout.
-    timeout-minutes: 110
     # Post build result comments on the PR, so this job needs issues: write
     # (GitHub routes PR comments through the issues API). Fork PRs still get a
     # read-only token; the comment step must tolerate that.
@@ -209,7 +206,6 @@ jobs:
     name: Update Cachix cache
     if: github.event_name == 'push'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 180
     permissions:
       contents: read
       id-token: write
