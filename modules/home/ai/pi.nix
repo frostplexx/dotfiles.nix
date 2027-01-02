@@ -43,17 +43,6 @@ _: {
         ".pi/agent/themes/catppuccin.json" = {
           source = ./pi_settings/catppuccin.json;
         };
-        ".pi/agent/sandbox.json" = {
-          source = ./pi_settings/sandbox.json;
-        };
-
-        ".pi/agent/zentui.json" = {
-          source = ./pi_settings/zentui.json;
-        };
-
-        ".pi/agent/extensions/sandbox-attention.ts" = {
-          source = ./pi_settings/extensions/sandbox-attention.ts;
-        };
       };
     };
 
@@ -64,7 +53,6 @@ _: {
           enabled = true;
         };
         defaultTools = ["+codemode"];
-        # defaultTools = ["codemode" "bash"];
         hideThinkingBlock = true;
         quietStartup = true;
         enableInstallTelemetry = false;
@@ -77,14 +65,12 @@ _: {
         packages = [
           "npm:pi-web-access"
           "pi-skills"
-          "npm:pi-sandbox"
-          "npm:pi-zentui"
         ];
         retry = {
           enabled = true;
           maxRetries = 3;
         };
-        theme = "catppuccin";
+        theme = "system";
       };
       appendSystem = ''
         **always** follow these programming principles:
