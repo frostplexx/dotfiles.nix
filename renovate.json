@@ -3,9 +3,7 @@
   "nix": {
     "enabled": true
   },
-  "schedule": [
-    "before 5am"
-  ],
+  "schedule": ["at any time"],
   "automergeSchedule": [
     "at any time"
   ],
