@@ -1,9 +1,17 @@
 _: {
   flake.homeManagerModules.pi-coding-agent = {
     config,
+    lib,
     pkgs,
     ...
-  }: {
+  }: let
+    piBase = pkgs.pi-coding-agent;
+
+    sandboxProfile = "${config.home.homeDirectory}/dotfiles.nix/modules/home/ai/sandbox.sb";
+    sandboxPrefix =
+      lib.optionalString pkgs.stdenv.hostPlatform.isDarwin
+      "/usr/bin/sandbox-exec -D \"CWD=$PWD\" -f ${lib.escapeShellArg sandboxProfile} ";
+  in {
     sops.secrets = {
       "pi/models" = {
         sopsFile = ./pi_settings/models.json;
@@ -20,8 +28,7 @@ _: {
       };
 
       packages = [
-        # Update pi extensions. Run by `jinx update` rather than on every
-        # activation, so deploys don't depend on the network.
+        # Pi extensions update script
         (pkgs.writeShellApplication {
           name = "pi-update-extensions";
           runtimeInputs = [
@@ -29,7 +36,9 @@ _: {
             pkgs.git
           ];
           text = ''
-            exec ${config.programs.pi-coding-agent.package}/bin/pi update --extensions
+            # Extension updates fetch packages and write outside the sandbox,
+            # so run the unwrapped binary.
+            exec ${piBase}/bin/pi update --extensions
           '';
         })
       ];
@@ -48,6 +57,9 @@ _: {
 
     programs.pi-coding-agent = {
       enable = true;
+      package = pkgs.writeShellScriptBin "pi" ''
+        exec ${sandboxPrefix}${piBase}/bin/pi "$@"
+      '';
       settings = {
         compaction = {
           enabled = true;
@@ -70,7 +82,7 @@ _: {
           enabled = true;
           maxRetries = 3;
         };
-        theme = "system";
+        theme = "catppuccin";
       };
       appendSystem = ''
         **always** follow these programming principles:

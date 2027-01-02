@@ -1,0 +1,25 @@
+(version 1)
+(allow default)
+
+(deny file-read* (regex #"^/private/etc/(ssh|pki|ca-certificates)(/|$)"))
+(deny file-read* (regex #"^/private/etc/ssl/private(/|$)"))
+(deny file-read* (regex #"^/usr/local/etc/openssl(/|$)"))
+(deny file-read* (regex #"^/Users/[^/]+/(Music|Pictures|Videos)(/|$)"))
+
+(deny file-write*)
+(allow file-write-data (literal "/dev/null"))
+(allow file-write* (regex #"^/private/tmp(/|$)"))
+(allow file-write* (regex #"^/private/var/folders/[^/]+/[^/]+/T(/|$)"))
+(allow file-write* (regex #"^/Users/[^/]+/\.ssh/known_hosts$"))
+(allow file-write* (regex #"^/Users/[^/]+/Documents/Memex/2 Resources/Homelab(/|$)"))
+(allow file-write* (regex #"^/Users/[^/]+/\.cache/nix(/|$)"))
+(allow file-write* (regex #"^/Users/[^/]+/\.pi/agent(/|$)"))
+;; Add workspace allowance here, e.g.:
+(allow file-write* (subpath (param "CWD")))
+
+;; Explicit denies last so they win.
+(deny file-write* (regex #"\.env(\..*)?$"))
+(deny file-write* (regex #"\.(pem|key)$"))
+(deny file-write* (regex #"^/Users/[^/]+/Library(/|$)"))
+
+;; Agent added rules here
