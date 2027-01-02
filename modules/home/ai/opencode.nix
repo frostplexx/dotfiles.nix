@@ -58,6 +58,18 @@ _: {
         autoupdate = true;
         model = "opencode/deepseek-v4.1-flash";
         snapshots = false;
+        "permissions" = [
+          {
+            "action" = "read";
+            "resource" = "*";
+            "effect" = "allow";
+          }
+          {
+            "action" = "read";
+            "resource" = "*.env";
+            "effect" = "deny";
+          }
+        ];
         "providers" = {
           "strata" = {
             "name" = "Strata";
